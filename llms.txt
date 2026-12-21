@@ -1,0 +1,11 @@
+# Trailhatch
+
+> Aptech 6th semester (ADSE-II) project; planned public release 2028-08-01. This private repository contains planning documentation until implementation and assessment are complete.
+
+- [README.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/README.md)
+- [docs/ROADMAP.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/ROADMAP.md)
+- [docs/ARCHITECTURE.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/ARCHITECTURE.md)
+- [docs/SECURITY-ENGINEERING.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/SECURITY-ENGINEERING.md)
+- [docs/QUALITY.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/QUALITY.md)
+- [docs/DESIGN.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/DESIGN.md)
+- [docs/SUBMISSION.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/SUBMISSION.md)
