@@ -18,6 +18,17 @@ Trailhatch combines a curated destination journal with personalized itinerary an
   </tr>
 </table>
 
+## Portfolio and walkthrough
+
+These portfolio resources are prepared locally and will become available when the portfolio is published.
+
+| Resource | What it covers |
+| --- | --- |
+| [Trailhatch project page](https://ahmershah.dev/projects/trailhatch) | The destination journal, screenshots, route planning, architecture and verification |
+| [Narrated walkthrough](https://ahmershah.dev/projects/trailhatch/walkthrough-720.mp4) | An annotated tour of the actual local application screens. [English captions](https://ahmershah.dev/projects/trailhatch/walkthrough.vtt) |
+| [A Trip Is a Versioned Decision in Trailhatch](https://ahmershah.dev/blogs/trailhatch-a-trip-is-a-versioned-decision) · 7 min | Preference ranking, bounded routes, safe retries, verification and stale edits |
+| [Trailhatch case study](https://ahmershah.dev/blogs/trailhatch-case-study-building-a-travel-planner) · 8 min | Design decisions, implementation, measured verification, lessons and outstanding release checks |
+
 ## Engineering documentation
 
 | Guide | Contents |
@@ -32,6 +43,10 @@ Trailhatch combines a curated destination journal with personalized itinerary an
 | [[Implementation]] | Detailed implementation and production preparation |
 | [[Changelog]] | Release history |
 | [[Roadmap]] and [[Submission]] | Academic milestones and assessment deliverables |
+
+## Source mirrors
+
+[GitHub](https://github.com/ahmershahdev/trailhatch) is the canonical source. Private mirrors preserve the main branch and annotated release tag on [GitLab](https://gitlab.com/ahmershahdev/trailhatch), [Codeberg](https://codeberg.org/ahmershahdev/trailhatch) and [Bitbucket](https://bitbucket.org/ahmershahdev/trailhatch). The [[Roadmap]] records the archive disposition and future academic release gates.
 
 ## Project status
 

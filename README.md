@@ -43,6 +43,17 @@ Trailhatch is an AI-assisted travel planner built with Django and React/TypeScri
 
 Explore the additional [design gallery](docs/DESIGN.md) for mobile, registration and planner screens.
 
+## Portfolio and walkthrough
+
+These portfolio resources are prepared locally and will become available when the portfolio is published.
+
+| Resource | What it covers |
+| --- | --- |
+| [Trailhatch project page](https://ahmershah.dev/projects/trailhatch) | The destination journal, screenshots, route planning, architecture and verification |
+| [Narrated walkthrough](https://ahmershah.dev/projects/trailhatch/walkthrough-720.mp4) | An annotated tour of the actual local application screens. [English captions](https://ahmershah.dev/projects/trailhatch/walkthrough.vtt) |
+| [A Trip Is a Versioned Decision in Trailhatch](https://ahmershah.dev/blogs/trailhatch-a-trip-is-a-versioned-decision) · 7 min | Preference ranking, bounded routes, safe retries, verification and stale edits |
+| [Trailhatch case study](https://ahmershah.dev/blogs/trailhatch-case-study-building-a-travel-planner) · 8 min | Design decisions, implementation, measured verification, lessons and outstanding release checks |
+
 ## Features
 
 | Module | Implemented functionality |
@@ -232,6 +243,13 @@ Current development evidence covers local implementations and mocked provider in
 - [GitHub wiki](https://github.com/ahmershahdev/trailhatch/wiki)
 - [Changelog](CHANGELOG.md)
 - [Implementation details](docs/IMPLEMENTATION.md)
+
+
+## Source mirrors
+
+The canonical development source is [GitHub](https://github.com/ahmershahdev/trailhatch). Private Git mirrors preserve the same main branch and annotated release tag on [GitLab](https://gitlab.com/ahmershahdev/trailhatch), [Codeberg](https://codeberg.org/ahmershahdev/trailhatch) and [Bitbucket](https://bitbucket.org/ahmershahdev/trailhatch). GitHub, GitLab and Codeberg are designated for archival after verification. Bitbucket retains the matching source snapshot.
+
+See the [archive disposition](docs/ROADMAP.md#development-archive-disposition) for completed preview tasks and deferred academic requirements.
 
 ## License and credits
 
