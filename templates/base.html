@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }} · Trailhatch</title>
+<meta name="description" content="{{ description }}">
+{% if public %}<link rel="canonical" href="{{ canonical }}"><meta property="og:type" content="website"><meta property="og:site_name" content="Trailhatch"><meta property="og:title" content="{{ title }} · Trailhatch"><meta property="og:description" content="{{ description }}"><meta property="og:url" content="{{ canonical }}"><meta property="og:image" content="{{ site_url }}{% static social_image %}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{{ title }} ? Trailhatch"><meta name="twitter:description" content="{{ description }}"><meta name="twitter:image" content="{{ site_url }}{% static social_image %}">{% else %}<meta name="robots" content="noindex,nofollow">{% endif %}
+<meta name="theme-color" content="#f4f3ed">
+<link rel="icon" href="{% static 'trailhatch/mark.svg' %}" type="image/svg+xml">
+<link rel="stylesheet" href="{% static 'trailhatch/site.css' %}">
+<link rel="stylesheet" href="{% static 'trailhatch/premium.css' %}">
+{% if public and schema %}<script type="application/ld+json" nonce="{{ csp_nonce }}">{{ schema|safe }}</script>{% endif %}
+<script src="{% static 'trailhatch/site.js' %}" defer nonce="{{ csp_nonce }}"></script>
+{% if captcha_site_key and captcha_mode == 'v2' %}<script src="https://www.google.com/recaptcha/api.js?render=explicit&amp;onload=trailhatchCaptchaReady" defer nonce="{{ csp_nonce }}"></script>{% elif captcha_site_key and captcha_mode == 'v3' %}<script src="https://www.google.com/recaptcha/api.js?render={{ captcha_site_key|urlencode }}" defer nonce="{{ csp_nonce }}"></script>{% endif %}
+</head>
+<body class="page-{{ request.resolver_match.url_name }}{% if captcha_mode == 'v3' and captcha_site_key %} captcha-v3-page{% endif %}">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav-shell">
+  <nav class="nav wrap" aria-label="Main navigation">
+    <a href="{% url 'home' %}" class="brand"><img src="{% static 'trailhatch/mark.svg' %}" width="37" height="37" alt="">trailhatch<span>.</span></a>
+    <div class="nav-links">
+      <a href="{% url 'explore' %}" {% if request.resolver_match.url_name == 'explore' %}aria-current="page"{% endif %}>Explore</a>
+      <a href="{% url 'about' %}" {% if request.resolver_match.url_name == 'about' %}aria-current="page"{% endif %}>About</a>
+      <a href="{% url 'trips' %}" {% if request.resolver_match.url_name == 'trips' %}aria-current="page"{% endif %}>My trips</a>
+    </div>
+    <div class="nav-actions">{% if user.is_authenticated %}<a class="text-button" href="{% url 'account' %}">Account</a><form action="{% url 'logout' %}" method="post">{% csrf_token %}<button class="text-button" type="submit">Sign out</button></form>{% else %}<a class="text-button" href="{% url 'login' %}">Sign in</a>{% endif %}<a class="button small" href="{% url 'create_trip' %}">Plan a trip <span aria-hidden="true">↗</span></a></div>
+  </nav>
+</header>
+<main id="main">
+{% if crumbs %}<nav class="breadcrumbs wrap" aria-label="Breadcrumb"><a href="{% url 'home' %}">Home</a>{% for name,url in crumbs %}<span aria-hidden="true">/</span>{% if forloop.last %}<span aria-current="page">{{ name }}</span>{% else %}<a href="{{ url }}">{{ name }}</a>{% endif %}{% endfor %}</nav>{% endif %}
+{% if messages %}<div class="wrap notices" role="status">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="footer premium-footer">
+  <div class="wrap footer-welcome">
+    <div><a class="brand" href="{% url 'home' %}"><img src="{% static 'trailhatch/mark.svg' %}" width="42" height="42" alt="">trailhatch<span>.</span></a><p>Travel a little further.<br><em>Make it your own.</em></p></div>
+    <a class="button footer-cta" href="{% url 'create_trip' %}">Plan your next journey <span aria-hidden="true">↗</span></a>
+  </div>
+  <nav class="wrap footer-grid" aria-label="Footer navigation">
+    <div><h2>Explore</h2><a href="{% url 'explore' %}">Destinations</a><a href="{% url 'create_trip' %}">Trip planner</a><a href="{% url 'trips' %}">My trips</a></div>
+    <div><h2>Trailhatch</h2><a href="{% url 'about' %}">Our story</a><a href="{% url 'contact' %}">Contact us</a><a href="{% url 'credits' %}">Photography credits</a></div>
+    <div><h2>Information</h2><a href="{% url 'privacy' %}">Privacy policy</a><a href="{% url 'terms' %}">Terms of service</a><a href="{% url 'refund' %}">Refund policy</a></div>
+  </nav>
+  <div class="wrap footer-bottom"><small>© {% now "Y" %} Trailhatch</small><small>Independent travel planning · Made for curious travelers.</small><a href="#main">Back to top ↑</a></div>
+</footer>
+</body>
+</html>

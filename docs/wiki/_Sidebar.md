@@ -1,9 +1,25 @@
 **Trailhatch**
 
 - [[Home]]
-- [[Roadmap]]
+- [[Setup]]
+- [[Changelog]]
+
+**Engineering**
+
 - [[Architecture]]
-- [[Design]]
+- [[Stack]]
+- [[Implementation]]
 - [[Security]]
+- [[SEO]]
+
+**Experience and quality**
+
+- [[Design]]
 - [[Quality]]
+
+**Academic**
+
+- [[Roadmap]]
 - [[Submission]]
+
+[Repository](https://github.com/ahmershahdev/trailhatch)

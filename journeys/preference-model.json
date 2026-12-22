@@ -1,0 +1,26 @@
+{
+  "version": "synthetic-logistic-v1",
+  "features": [
+    "bias",
+    "interest_match",
+    "affordability",
+    "manageable_duration",
+    "mobility_compatible"
+  ],
+  "training_seed": 42,
+  "training_examples": 1400,
+  "weights": [
+    -2.2126469628489427,
+    2.8204459389168846,
+    1.1098419076659096,
+    0.8161243701318288,
+    0.7247648837329267
+  ],
+  "holdout_seed": 71,
+  "metrics": {
+    "accuracy": 0.7875,
+    "majority_baseline": 0.54,
+    "log_loss": 0.4865472550623942,
+    "holdout": 400
+  }
+}

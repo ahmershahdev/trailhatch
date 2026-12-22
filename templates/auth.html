@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section class="wrap section auth-layout premium-auth">
+  <aside class="auth-visual">
+    <img src="{% static 'trailhatch/images/hunza.webp' %}" alt="Mountain peaks over a turquoise alpine lake">
+    <div class="auth-visual-copy"><p class="eyebrow"><span class="dot"></span> YOUR TRAVEL SPACE</p><h1>{% if register %}A new trail<em> begins here.</em>{% else %}Welcome <em>back.</em>{% endif %}</h1><p>Save places you love, plan at your own pace and keep every journey organized.</p></div>
+  </aside>
+  <form class="panel auth-form premium-form" method="post" data-username-url="{% url 'username_check' %}">
+    {% csrf_token %}
+    <input type="hidden" name="next" value="{{ next_url }}">
+    <p class="eyebrow">{% if register %}CREATE AN ACCOUNT{% else %}SIGN IN{% endif %}</p>
+    <h2>{% if register %}Let's get <em>going.</em>{% else %}Good to see <em>you.</em>{% endif %}</h2>
+    <p>{% if register %}Your email will be verified with a one-time code before you can sign in.{% else %}Enter your account details to continue planning.{% endif %}</p>
+    {{ form.non_field_errors }}
+    {% for field in form.visible_fields %}
+      <div class="field auth-field">
+        {{ field.errors }}{{ field.label_tag }}
+        {% if field.name == 'password' or field.name == 'password1' or field.name == 'password2' %}
+          <div class="password-input">{{ field }}<button class="eye-toggle" type="button" aria-label="Show password" aria-pressed="false"><span class="eye-icon" aria-hidden="true"></span><span>Show</span></button></div>
+          {% if register and field.name == 'password1' %}<div class="password-strength" aria-live="polite"><div class="strength-track"><span></span><span></span><span></span><span></span></div><small class="strength-label">Use at least 10 characters.</small></div>{% endif %}
+          {% if register and field.name == 'password2' %}<small class="password-match" aria-live="polite"></small>{% endif %}
+        {% else %}{{ field }}{% endif %}
+        {% if register and field.name == 'username' %}<small class="username-feedback" role="status" aria-live="polite">{{ field.help_text }}</small>{% elif field.help_text and field.name != 'password1' %}<small>{{ field.help_text }}</small>{% endif %}
+      </div>
+    {% endfor %}
+    {% if register %}<p class="form-note">By creating an account you agree to the <a href="{% url 'terms' %}">Terms of service</a> and acknowledge the <a href="{% url 'privacy' %}">Privacy policy</a>.</p>{% endif %}
+    {% include 'captcha.html' %}
+    <button class="button" type="submit">{% if register %}Create account{% else %}Sign in{% endif %} <span aria-hidden="true">↗</span></button>
+    <p class="auth-switch">{% if register %}Already registered? <a href="{% url 'login' %}{% if next_url %}?next={{ next_url|urlencode }}{% endif %}">Sign in</a>{% else %}New to Trailhatch? <a href="{% url 'register' %}{% if next_url %}?next={{ next_url|urlencode }}{% endif %}">Create an account</a>{% endif %}</p>
+  </form>
+</section>
+{% endblock %}

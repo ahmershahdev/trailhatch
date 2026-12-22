@@ -1,10 +1,12 @@
 # Wiki publication
 
-Wiki source is prepared locally. If private repository wiki access is available, save an initial Home page through [GitHub](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/wiki). Run the publication script from the repository root after initial page setup and authorization.
+The wiki is maintained from the repository documentation, including the original logo and the eight application screenshots. To preview or publish from the repository root:
 
 ```powershell
 .\scripts\publish-wiki.ps1
 .\scripts\publish-wiki.ps1 -Push
 ```
 
-Public visibility is planned for 2028-08-01 after academic completion and owner review. Preserve confidential academic content and use only eligible public documentation.
+The script clones the existing GitHub wiki, copies the maintained pages and image assets, and commits and pushes when requested. See the [published wiki](https://github.com/ahmershahdev/trailhatch/wiki).
+
+The academic public date is planned for 2028-08-01 following assessment and owner review.

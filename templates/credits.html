@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="wrap section policy-intro"><p class="eyebrow">THE WORLD THROUGH MANY LENSES</p><h1>Photography <em>credits.</em></h1><p>Trailhatch combines original illustrative photography with freely licensed destination imagery. The photographs below have been resized and converted for web delivery, with their source and license retained. The Dolomites, Kyoto, Hunza, Lisbon, Hội An and railway model artworks are original generated illustrations.</p></section>
+<section class="wrap credits-list" aria-label="Wikimedia photography attribution">{% for destination,credit in entries %}<article><h2>{{ destination.name }}</h2><p>{{ credit.author }} · {{ credit.license }}</p><a class="quiet-link" href="{{ credit.source }}" rel="external noopener noreferrer">Original photograph ↗</a>{% if credit.license_url %}<a class="quiet-link" href="{{ credit.license_url }}" rel="external noopener noreferrer">License ↗</a>{% endif %}</article>{% empty %}<p>Original Trailhatch illustrative imagery is used throughout the current catalogue.</p>{% endfor %}</section>
+{% endblock %}

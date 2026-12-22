@@ -1,11 +1,60 @@
 # Trailhatch
 
-> Aptech 6th semester (ADSE-II) project; planned public release 2028-08-01. This private repository contains planning documentation until implementation and assessment are complete.
+> Personalized travel itinerary and budget planning.
 
-- [README.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/README.md)
-- [docs/ROADMAP.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/ROADMAP.md)
-- [docs/ARCHITECTURE.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/ARCHITECTURE.md)
-- [docs/SECURITY-ENGINEERING.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/SECURITY-ENGINEERING.md)
-- [docs/QUALITY.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/QUALITY.md)
-- [docs/DESIGN.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/DESIGN.md)
-- [docs/SUBMISSION.md](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/blob/main/docs/SUBMISSION.md)
+- [Home](https://trailhatch.ahmershah.dev/): Travel planning and itinerary tools.
+- [Explore](https://trailhatch.ahmershah.dev/explore/): Curated destinations and experiences.
+- [About](https://trailhatch.ahmershah.dev/about/)
+- [Contact](https://trailhatch.ahmershah.dev/contact/)
+- [Privacy policy](https://trailhatch.ahmershah.dev/privacy-policy/)
+- [Terms of service](https://trailhatch.ahmershah.dev/terms-of-service/)
+- [Refund policy](https://trailhatch.ahmershah.dev/refund-policy/)
+- [Photography credits](https://trailhatch.ahmershah.dev/credits/)
+- [The Dolomites](https://trailhatch.ahmershah.dev/explore/dolomites/): Alpine lakes, dramatic peaks and quiet mountain villages.
+- [Kyoto](https://trailhatch.ahmershah.dev/explore/kyoto/): Timeless gardens, hillside shrines and intimate backstreets.
+- [Hunza Valley](https://trailhatch.ahmershah.dev/explore/hunza/): Ancient forts, terraced orchards and the mighty Karakoram.
+- [Lisbon](https://trailhatch.ahmershah.dev/explore/lisbon/): Sunlit tiled streets, ocean breezes and neighborhood cafés.
+- [Paris](https://trailhatch.ahmershah.dev/explore/paris/): From riverside bookstalls to neighborhood bakeries and world-renowned collections, Paris rewards travelers who spend as much time wandering as they do visiting landmarks.
+- [Rome](https://trailhatch.ahmershah.dev/explore/rome/): Ancient streets weave through piazzas, fountains and family-run trattorias. Build a route around the layers of Roman history and leave a little room for a long lunch.
+- [Barcelona](https://trailhatch.ahmershah.dev/explore/barcelona/): Modernist façades, Mediterranean light and food markets set the rhythm of Barcelona. Explore the architectural landmarks, then trade the busy center for the shoreline.
+- [London](https://trailhatch.ahmershah.dev/explore/london/): London is a collection of villages connected by parks, museums and a historic river. Mix familiar landmarks with smaller markets and leafy streets.
+- [Amsterdam](https://trailhatch.ahmershah.dev/explore/amsterdam/): Canals, brick houses and artistic heritage make Amsterdam easy to explore at a gentle pace. Pedestrian streets and waterfront paths offer endless small discoveries.
+- [Edinburgh](https://trailhatch.ahmershah.dev/explore/edinburgh/): A dramatic skyline above narrow closes, literary cafés and quiet gardens. Edinburgh feels intimate despite its theatrical architecture and rugged surroundings.
+- [Copenhagen](https://trailhatch.ahmershah.dev/explore/copenhagen/): Harbor baths, modern architecture and colorful waterfronts create a city built around everyday design. Spend time with its food culture and relaxed local neighborhoods.
+- [Prague](https://trailhatch.ahmershah.dev/explore/prague/): Spire-lined streets, stone bridges and riverside gardens frame a city that feels like an open-air architectural collection. Wander beyond the old square to find its local rhythm.
+- [Vienna](https://trailhatch.ahmershah.dev/explore/vienna/): Imperial architecture meets contemporary arts, garden walks and café traditions. Vienna is a natural fit for travelers who enjoy museums and long coffee breaks.
+- [Budapest](https://trailhatch.ahmershah.dev/explore/budapest/): The Danube joins two different cityscapes, with hilltop views, ornate baths and lively markets. Take the river as your guide while discovering each side.
+- [Athens](https://trailhatch.ahmershah.dev/explore/athens/): Classical ruins rise above energetic contemporary neighborhoods. Combine archaeology, rooftop views and Greek specialties, building generous breaks into warmer days.
+- [Reykjavík](https://trailhatch.ahmershah.dev/explore/reykjavik/): Colorful low-rise streets sit between the sea, volcanic landscapes and the distant mountains. A city break can blend Icelandic food and culture with wide-open nature.
+- [Interlaken](https://trailhatch.ahmershah.dev/explore/interlaken/): Between two luminous lakes and a backdrop of alpine peaks, Interlaken is a gateway to scenic rail journeys and lakeside afternoons.
+- [Istanbul](https://trailhatch.ahmershah.dev/explore/istanbul/): Ferries cross a city straddling two continents. Layer historic landmarks, bustling bazaars and tea stops into a journey guided by the Bosphorus.
+- [Tokyo](https://trailhatch.ahmershah.dev/explore/tokyo/): Neon streets give way to peaceful shrines and compact neighborhood restaurants. Tokyo rewards plans built around districts, with time to explore the smaller side streets.
+- [Seoul](https://trailhatch.ahmershah.dev/explore/seoul/): Ancient palace courtyards sit beside creative districts, mountain viewpoints and exceptional street food. Seoul's variety suits a balanced urban itinerary.
+- [Bangkok](https://trailhatch.ahmershah.dev/explore/bangkok/): Golden temples, river traffic and a remarkable food scene create a city of contrasts. Water routes reveal another perspective on Bangkok's lively neighborhoods.
+- [Chiang Mai](https://trailhatch.ahmershah.dev/explore/chiang-mai/): A walled old city, green mountain foothills and centuries-old temples make Chiang Mai a slower cultural escape. Discover local craft and northern Thai food.
+- [Singapore](https://trailhatch.ahmershah.dev/explore/singapore/): Futuristic gardens, heritage shophouses and hawker centers make Singapore a compact cultural and culinary showcase with abundant green spaces.
+- [Hanoi](https://trailhatch.ahmershah.dev/explore/hanoi/): Lakes, bustling lanes and quiet temple courtyards anchor Hanoi's old-meets-new character. Its coffee culture and regional cooking make exploration especially rewarding.
+- [Hội An](https://trailhatch.ahmershah.dev/explore/hoi-an/): Lantern-lit alleys, ochre houses, riverside cafes and nearby beaches make Hội An a gentle contrast to Vietnam's larger cities.
+- [Bali](https://trailhatch.ahmershah.dev/explore/bali/): Rice terraces, ocean cliffs and richly layered traditions create diverse travel experiences within one island. Pick a base carefully to make transfers manageable.
+- [Kuala Lumpur](https://trailhatch.ahmershah.dev/explore/kuala-lumpur/): Towering skylines rise above old shophouses, parks and markets. Kuala Lumpur brings together diverse cuisines and an accessible network of urban exploration.
+- [Kathmandu](https://trailhatch.ahmershah.dev/explore/kathmandu/): Temples, intricate carved courtyards and Himalayan influences make Kathmandu a richly textured cultural base. Its heritage is best absorbed through focused neighborhood walks.
+- [Pokhara](https://trailhatch.ahmershah.dev/explore/pokhara/): Lakeside cafés overlook the foothills of the Annapurna range. Pokhara is ideal for gentle exploration, sunrise viewpoints and days spent close to the water.
+- [Skardu](https://trailhatch.ahmershah.dev/explore/skardu/): High-altitude lakes, dramatic rock formations and quiet Balti villages make Skardu an unforgettable gateway to the Karakoram landscape.
+- [Lahore](https://trailhatch.ahmershah.dev/explore/lahore/): Mughal architecture, vibrant bazaars and rich Punjabi cuisine define Lahore. Explore its monumental heritage and find time for gardens and local food.
+- [Baku](https://trailhatch.ahmershah.dev/explore/baku/): Stone lanes in the old city contrast with futuristic architecture and the broad Caspian waterfront. Baku is compact enough for a varied short break.
+- [Dubai](https://trailhatch.ahmershah.dev/explore/dubai/): Futuristic towers, traditional creekside districts and desert landscapes coexist in Dubai. A thoughtful itinerary balances the big sights with smaller cultural discoveries.
+- [Tbilisi](https://trailhatch.ahmershah.dev/explore/tbilisi/): Painted balconies, hilltop churches and the Mtkvari river lend Tbilisi a relaxed, artistic atmosphere. Its food and hospitality are central to the city experience.
+- [Marrakech](https://trailhatch.ahmershah.dev/explore/marrakech/): Rose-hued city walls, fragrant gardens and a maze of markets define Marrakech. Make space for slower mornings and the medina's intricate craft traditions.
+- [Cape Town](https://trailhatch.ahmershah.dev/explore/cape-town/): Ocean roads curve beneath Table Mountain while gardens, markets and distinctive neighborhoods reveal the city's cultural variety. Mix coastal walks with scenic viewpoints.
+- [Zanzibar](https://trailhatch.ahmershah.dev/explore/zanzibar/): Spice-scented streets in Stone Town open onto the Indian Ocean. Swahili heritage and wide beaches provide a relaxed island itinerary.
+- [Cairo](https://trailhatch.ahmershah.dev/explore/cairo/): The Nile links one of the world's great historical cities. Ancient monuments, museums and bustling market streets create a journey through millennia of heritage.
+- [New York City](https://trailhatch.ahmershah.dev/explore/new-york/): Skyscrapers, neighborhood bakeries, world-class museums and waterfront parks bring an unmatched energy to New York. Choose one area at a time to enjoy it fully.
+- [Vancouver](https://trailhatch.ahmershah.dev/explore/vancouver/): With ocean, forests and mountains at its doorstep, Vancouver makes the transition from an urban café to a nature trail feel effortless.
+- [Banff](https://trailhatch.ahmershah.dev/explore/banff/): Turquoise glacial lakes, forested trails and snow-dusted peaks set the stage for a classic Rocky Mountain escape.
+- [Mexico City](https://trailhatch.ahmershah.dev/explore/mexico-city/): A creative metropolis rich in murals, gardens, archaeology and unforgettable neighborhood kitchens. Mexico City rewards both cultural curiosity and unhurried park days.
+- [Cusco](https://trailhatch.ahmershah.dev/explore/cusco/): Inca stonework, colonial squares and Andean hills surround Cusco. It is a thoughtful starting place for exploring the cultural landscapes of the Sacred Valley.
+- [Rio de Janeiro](https://trailhatch.ahmershah.dev/explore/rio/): Forest-covered peaks meet broad sandy beaches in Rio. Music, scenic viewpoints and outdoor culture make an itinerary that naturally alternates city and sea.
+- [Queenstown](https://trailhatch.ahmershah.dev/explore/queenstown/): Lake Wakatipu and the Remarkables provide a backdrop to waterfront cafés, hikes and outdoor adventures. A flexible itinerary leaves time for both active days and scenic pauses.
+- [Sydney](https://trailhatch.ahmershah.dev/explore/sydney/): A sparkling harbor, coastal walks and creative neighborhoods shape an outdoor-oriented city break. Mix waterfront icons with garden trails and food destinations.
+
+Catalogue costs, weather ranges and schedules are illustrative estimates. Private trips require authorization.

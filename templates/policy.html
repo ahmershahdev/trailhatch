@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="wrap section policy-intro"><p class="eyebrow"><span class="dot"></span> {{ content.eyebrow }}</p><h1>{{ content.title }}<em>.</em></h1><p>{{ content.intro }}</p><span class="policy-date">Updated December 2026</span></section>
+<section class="wrap policy-layout"><nav class="policy-index" aria-label="On this page"><h2>On this page</h2>{% for heading,text in content.sections %}<a href="#section-{{ forloop.counter }}">{{ heading }}</a>{% endfor %}</nav><article class="policy-content">{% for heading,text in content.sections %}<section id="section-{{ forloop.counter }}"><h2>{{ heading }}</h2><p>{{ text }}</p></section>{% endfor %}<a class="button" href="{% url 'contact' %}">Contact Trailhatch ↗</a></article></section>
+{% endblock %}

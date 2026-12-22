@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+Disallow: /trips/
+Disallow: /share/
+Disallow: /api/
+Disallow: /account/
+Disallow: /admin/
+Disallow: /login/
+Disallow: /register/
+Disallow: /verify/
+Sitemap: https://trailhatch.ahmershah.dev/sitemap.xml

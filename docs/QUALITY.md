@@ -1,26 +1,41 @@
-# Semester project verification
+# Quality and verification
 
-Aptech 6th semester (ADSE-II) · Target 2028-08-01.
+## Current development evidence
 
-## Test plan and release gates
+| Check | Result |
+| --- | --- |
+| Django automated suite | 27 tests passed |
+| Chromium desktop and 390px mobile | Registration, username check, password controls, email verification, dropdowns, travel story, contact, planner and trip generation passed |
+| Concurrent local users | 5/5 and 10/10 complete journeys in 17.19 seconds; competing edits rejected with HTTP 409 |
+| Catalogue/media | All 46 destination pages and images verified |
+| Production static build | TypeScript and Vite build completed |
+| Provider configuration | Mocked Resend and reCAPTCHA v2/v3 responses tested; local email/CAPTCHA workflow verified |
+| Migration and system checks | Passed; missing live provider credentials reported by deployment checks |
+| Measured Python coverage | 985/1,077 lines (91.5%); 231/302 branches (76.5%); 88% combined |
+| Synthetic recommendation model | 400 holdout examples, 78.75% accuracy, 54% majority baseline, 0.487 log loss |
 
-- Build a requirements-to-test matrix against the assigned campus project brief. Map every supported user role, screen, endpoint, business workflow, failure path and unauthorized operation.
-- Test tools: pytest, coverage.py, Django/DRF+MySQL integration, property and constraint tests, model baseline/evaluation, React coverage, Playwright, k6, Docker Compose.
-- Require 100% measurable first-party branch coverage as a target and final release gate. Gate Django/Python with pytest coverage.py --branch and authored React/TypeScript branch coverage. Use actual MySQL integration, model evaluation with held-out data, optimizer constraint/property tests and provider adapter simulations. Include meaningful assertions, negative/exception cases, documented generated/vendor-only exclusions, and separate validation of uninstrumented native/database paths. Do not claim metrics until measured.
-- Use unit, integration, contract, component, E2E, accessibility and visual tests. Run Playwright for browser screens in Chromium/Firefox/WebKit and native Flutter integration/device tests when applicable. Validate permission denial, responsive and low-network/error/offline states, loading/empty and revalidation.
-- Execute complete task and role workflows with five then ten independent concurrent local clients, actual backend/database/emulator, deterministic synthetic seed and competing-operation barriers. Exercise transaction races, duplicates, retries, concurrency, stale edits, permission changes, and post-run data invariants.
-- Run Docker-backed or emulator-compatible local smoke, baseline load (5/10 users), ramped stress, spike, soak and recovery tests with k6 or relevant local harness. Record actual p50/p95/p99, error rates, resource use, queue lag and data consistency. Simulate service outage, process restart, backup/restore and clean clone.
-- Record each failure and repro, fix root cause, add regression case and rerun suite. Verify security controls, request validation, auth, role scopes, CSRF/CSP where browser applies, injection, abuse limits, malicious/corrupt upload fixtures, secret scanning and prompt-injection controls for AI when used.
-- Include authentic project screenshots, test table (expected, actual, pass/fail), SRS traceability, benchmark results and verified clean setup in report. Retain private assessment material separately.
+Live Google widget rendering and actual Resend email delivery await configured provider keys. The local development workflow was exercised independently. The recommendation metrics measure synthetic preference behavior, not real traveler satisfaction.
 
-## User journey
+## Reproduce locally
 
-Traveler creates trip with dates, budget and preferences, model ranks options and optimizer generates itinerary, traveler edits and rescores, sees weather/provenance, shares revocable plan and exports PDF/calendar; constrained cases, provider outage and authorization verified.
+```powershell
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
+.\.venv\Scripts\python.exe manage.py test journeys
+.\.venv\Scripts\python.exe -m coverage run --branch --source=journeys,trailhatch --omit='*/migrations/*,*/tests.py' manage.py test journeys
+.\.venv\Scripts\python.exe -m coverage report --show-missing
+.\.venv\Scripts\python.exe manage.py evaluate_model
+```
 
-## Domain risks
+The measured coverage report also included model training/evaluation, SEO export and WSGI initialization. Use the isolated loopback load harness with DJANGO_SQLITE_PATH and TRAILHATCH_TEST_ORIGIN configured:
 
-Traveler preferences/location privacy, unauthorized shared links, invalid budget or time schedules, SSRF/provider key leak, prompt injection or hallucinated travel information, unsafe external provider data. Use clearly marked data and planning suggestions, not physical safety assurances.
+```powershell
+.\.venv\Scripts\python.exe scripts/smoke_load.py --groups 5 10
+```
 
-## Completion
+## CI coverage
 
-M9/M10 require actual measured results, zero unresolved release-blocking errors and reproducible demo. Verify private repo contents and assessment constraints before planned publication. 
+The application workflow runs a SQLite test and coverage job, TypeScript/Vite build, migration drift check, static collection and deterministic model evaluation. A separate MySQL service job runs Django migrations and tests. The repository workflow scans Git history using a pinned, digest-verified Gitleaks archive.
+
+## Academic release gates
+
+The planned 2028 academic/public release includes further requirements-to-test traceability, 100% measurable first-party branch coverage, full MySQL and live-provider validation, broader browser/accessibility checks, recovery and backup exercises, campus assessment and owner publication approval. These targets are tracked by the [semester roadmap](https://github.com/ahmershahdev/trailhatch/blob/main/docs/ROADMAP.md).

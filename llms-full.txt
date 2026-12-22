@@ -1,296 +1,353 @@
-# Trailhatch — Aptech DISM 6th Semester (ADSE-II)
-
-**AI-powered travel planning and optimization**
-
-Academic track: Aptech DISM / ACCP (Semester 6, ADSE-II).
-
-| Planning item | Date or status |
-|---|---|
-| Planned semester completion / public repository date | **2028-08-01** (Pakistan time) |
-| Visibility | Private during development and assessment |
-| Publication | Planned on the stated date after actual semester completion, final verification and owner approval |
-| Graduation target | August 2028 |
-
-Six-month academic cycle ends 25 July 2028. A one-week completion/publication buffer aligns with the confirmed August 2028 graduation month. Exact August completion day is provisional.
-
-> Status: academic project foundation. Implementation, measured tests and faculty assessment are pending.
-
-## Project scope
-
-Personalized itinerary generation, route and schedule optimization, budget planning, weather/places integration, sharing and travel-report export.
-
-- **Traveler profiles, place and trip data** — Verified account roles, travel preferences, trip setup (dates, budget, group, accessibility), destinations and place catalogue with provenance. Travel dataset and provider adapters, weather/places fixtures, map constraints, data ingestion, validation, cache and privacy.
-- **Itinerary and optimization engine** — Structured requirements and day/activity model, schedule and route optimization using constraints, travel times, opening windows and budget tracking. Editable itinerary builder, alternative routes and budgets, conflict warnings, itinerary scoring with explanation and deterministic local fixtures.
-- **Custom ML and recommendations** — Train/evaluate content or preference ranking and cost/interest models using licensed or synthetic datasets, holdout and baseline metrics. Personalized suggestions, model inference and feedback, constrained plan proposals, clear live/cache/demo provenance and safe model failures.
-- **Collaboration, exports and website** — Trip sharing and collaborator permissions, revocable public link, itinerary edits and revision history, PDF/ICS exports, notification and favorites. Trip dashboard, maps and accessible responsive UI, destination browsing, budget visuals, admin data controls and reports.
-- **Python/Django and MySQL engineering** — DRF typed endpoints, Django ORM and transactional constraints, role-scoped queries, secure provider integrations, Celery/background work where useful. Reproducible ML/optimization pipeline, prompt injection and model safety if language-model features added, cache invalidation, API/inference load, weather adapter outage and rollback.
-
-## Stack and roles
-
-**Aptech-aligned stack:** Python, Django, Django REST Framework, MySQL, React/TypeScript, Scikit-learn, OR-Tools, Pandas, local travel/weather data adapters.
-
-**Intended users:** Traveler, trip collaborator, itinerary reviewer, administrator.
-
-## Semester milestones
-
-| Milestone | Work |
-|---|---|
-| [M1](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Academic eProject requirements, architecture and research |
-| [M2](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Secure platform, data model and development foundation |
-| [M3](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Traveler profiles, place and trip data |
-| [M4](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Itinerary and optimization engine |
-| [M5](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Custom ML and recommendations |
-| [M6](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Collaboration, exports and website |
-| [M7](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Python/Django and MySQL engineering |
-| [M8](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Design, security and reliability |
-| [M9](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Full branch coverage, E2E and concurrent stress verification |
-| [M10](https://github.com/ahmershahdev/aptech-dism-semester-6-trailhatch/milestones) | Aptech submission, final verification and planned publication |
-
-- [Detailed semester roadmap](docs/ROADMAP.md)
-- [Architecture and proposed ERD](docs/ARCHITECTURE.md)
-- [Security engineering](docs/SECURITY-ENGINEERING.md)
-- [Testing, coverage and concurrent-user verification](docs/QUALITY.md)
-- [Design and academic showcase](docs/DESIGN.md)
-- [Academic submission and publication plan](docs/SUBMISSION.md)
-- [Wiki source](docs/wiki/README.md)
-
-## Curriculum and independent project reference
-
-- [Aptech Pakistan HDSE curriculum](https://aptech-education.com.pk/assets/docs/HDSE.pdf#page=2)
-- [Aptech semester 6 WanderSync reference](https://github.com/Jasir-ali90/WanderSync)
-
-Use the relevant campus-issued project brief and assessment rubric for exact submission requirements. This project has independent original implementation and branding, inspired by the academic project type.
-
-## Local development and submission
-
-M1 establishes pinned toolchain and clean local fixtures. Final README includes verified build/run commands, actual logo, ERD and architecture, screenshot grid, assessment/demo instructions and measured evidence. No external deployment is required for the planned portfolio release.
-
-[Contributing](CONTRIBUTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) · [Security policy](SECURITY.md) · [Apache-2.0](LICENSE)
-
-
----
-
-# Trailhatch — Aptech 6th semester roadmap
-
-**Term:** ADSE-II. **Planned public date:** 2028-08-01. Each milestone tracks two scoped workstreams. The final milestone carries the planned date, and intermediate milestone dates depend on the campus project schedule and progress.
-
-## M1 - Academic eProject requirements, architecture and research
-
-- [ ] Review the assigned Aptech semester eProject brief and faculty rubric. Confirm requirements, original user journeys, roles and academic deliverables (SRS, DFD, UML/ERD, test matrix, demo and presentation). Research at least three relevant product design examples and use original design.
-- [ ] Establish pinned stack toolchain, modular architecture, API and data model, threat model, local fixtures, documentation and CI. Plan public date without changing private repo access. Stack: Python, Django, Django REST Framework, MySQL, React/TypeScript, Scikit-learn, OR-Tools, Pandas, local travel/weather data adapters.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M2 - Secure platform, data model and development foundation
-
-- [ ] Implement authentication/verified unique email and disposable-domain policy where accounts exist, password and MFA where appropriate, role/object-level access, secure session lifecycle, typed validation, migrations and seeds.
-- [ ] Initialize secure APIs and stack-specific access rules, CSRF/CSP for web surfaces, rate limits/throttling, audit trail, idempotency, safe uploads and quarantine, secure secrets, test harness and reproducible local development.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M3 - Traveler profiles, place and trip data
-
-- [ ] Verified account roles, travel preferences, trip setup (dates, budget, group, accessibility), destinations and place catalogue with provenance.
-- [ ] Travel dataset and provider adapters, weather/places fixtures, map constraints, data ingestion, validation, cache and privacy.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M4 - Itinerary and optimization engine
-
-- [ ] Structured requirements and day/activity model, schedule and route optimization using constraints, travel times, opening windows and budget tracking.
-- [ ] Editable itinerary builder, alternative routes and budgets, conflict warnings, itinerary scoring with explanation and deterministic local fixtures.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M5 - Custom ML and recommendations
-
-- [ ] Train/evaluate content or preference ranking and cost/interest models using licensed or synthetic datasets, holdout and baseline metrics.
-- [ ] Personalized suggestions, model inference and feedback, constrained plan proposals, clear live/cache/demo provenance and safe model failures.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M6 - Collaboration, exports and website
-
-- [ ] Trip sharing and collaborator permissions, revocable public link, itinerary edits and revision history, PDF/ICS exports, notification and favorites.
-- [ ] Trip dashboard, maps and accessible responsive UI, destination browsing, budget visuals, admin data controls and reports.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M7 - Python/Django and MySQL engineering
-
-- [ ] DRF typed endpoints, Django ORM and transactional constraints, role-scoped queries, secure provider integrations, Celery/background work where useful.
-- [ ] Reproducible ML/optimization pipeline, prompt injection and model safety if language-model features added, cache invalidation, API/inference load, weather adapter outage and rollback.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M8 - Design, security and reliability
-
-- [ ] Complete original responsive/mobile design, purposeful interaction, dark/light themes, accessibility, loading/error/404/offline and recovery states. Public-page SEO, canonical slugs, JSON-LD, breadcrumbs, cache invalidation, gzip/Brotli, safe llms files where website is applicable.
-- [ ] Review ASVS/MASVS as relevant, unauthorized access, injection, replay, race, corrupt/malicious file handling and scanner fail-closed, throttling and abuse, dependency/secret/container scans, logs, recovery and domain-specific risk. Traveler preferences/location privacy, unauthorized shared links, invalid budget or time schedules, SSRF/provider key leak, prompt injection or hallucinated travel information, unsafe external provider data. Use clearly marked data and planning suggestions, not physical safety assurances.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M9 - Full branch coverage, E2E and concurrent stress verification
-
-- [ ] Require 100% first-party branch coverage across authored layers, with transparent generated/vendor-only exclusions and explicit uncovered-tool limitations. Gate Django/Python with pytest coverage.py --branch and authored React/TypeScript branch coverage. Use actual MySQL integration, model evaluation with held-out data, optimizer constraint/property tests and provider adapter simulations. Maintain role/task-to-test matrix, unit/integration/property tests and Playwright for browser/native E2E for mobile.
-- [ ] Run complete role-based journeys with 5 then 10 independent concurrent local users/clients, including competing writes, failures and reconnect. Run smoke, load/stress/spike/soak tests, Docker/emulator service recovery, fix defects, add regressions and rerun. Record actual results.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-## M10 - Aptech submission, final verification and planned publication
-
-- [ ] Complete institute-required SRS, DFD/ERD/UML, test reports, exact setup/demo guide, presentation deck and submission artifacts where specified. Re-run full CI, coverage, E2E/native, 5/10 users, security, backups and stress tests after fixes. Document measured results and final assessment date.
-- [ ] Finalize original logo, actual 2x2 or 3x3 screenshot grid with captions/alt text, accurate tech stack/architecture diagrams and README/wiki, public llms files and release notes. Planned public release: 2028-08-01. Keep repo private until the owner authorizes visibility change and verifies no personal student records, faculty material or secrets are exposed. Publish only original eligible content.
-
-**Exit criteria:** Verify both workstreams with actual deliverables, applicable tests and documentation. Follow the campus assessment requirements and preserve validation evidence.
-
-
-
----
-
-# Proposed architecture and logical ERD
-
-Personalized itinerary generation, route and schedule optimization, budget planning, weather/places integration, sharing and travel-report export.
-
-Aptech 6th Semester (ADSE-II); planned release 2028-08-01.
-
-## Stack
-
-Python, Django, Django REST Framework, MySQL, React/TypeScript, Scikit-learn, OR-Tools, Pandas, local travel/weather data adapters
-
-The architecture is planned, to be refined in M1 and updated to actual implementation at final review.
-
-```mermaid
-flowchart TD
-    U[Student / role-based demo users] --> C[React interface]
-    C --> A[Django REST application]
-    A --> D[Authorization and domain services]
-    D --> B[MySQL]
-    D --> J[Controlled background work / integrations]
-    J --> D
-    D --> O[Redacted audit and useful metrics]
-```
-
-```mermaid
-erDiagram
-    USER ||--o{ TRIP : plans
-    TRIP ||--o{ ITINERARY_DAY : includes
-    ITINERARY_DAY ||--o{ ACTIVITY : schedules
-    PLACE ||--o{ ACTIVITY : anchors
-    TRIP ||--o{ SHARE_LINK : shares
-    TRIP ||--o{ BUDGET_ITEM : estimates
-    MODEL_VERSION ||--o{ RECOMMENDATION : produces
-    TRIP ||--o{ REVISION : versions
-```
-
-## Engineering decisions
-
-- Keep authentication, business policies, validation, data access and presentation boundaries explicit. Model access for Traveler, trip collaborator, itinerary reviewer, administrator. Verify all protected operations on the backend/rules independently of frontend UI.
-- Maintain API/schema/contracts, migrations/fixtures or Firebase rule emulator configs, deterministic sample data, offline/error behavior and documented data invariants. Demonstrate concurrency, idempotency, input validation, secure uploads and reproducible local setup.
-- Use scoped public data only at publication and no real classmates, institute records, exam grades, credentials or real payments. Use synthetic demo data and original assets.
-- Document DFD, use-cases, data dictionary, module boundaries and environment/toolchain in M1. Update diagrams and technical report in M10.
-
-
----
-
-# Semester project verification
-
-Aptech 6th semester (ADSE-II) · Target 2028-08-01.
-
-## Test plan and release gates
-
-- Build a requirements-to-test matrix against the assigned campus project brief. Map every supported user role, screen, endpoint, business workflow, failure path and unauthorized operation.
-- Test tools: pytest, coverage.py, Django/DRF+MySQL integration, property and constraint tests, model baseline/evaluation, React coverage, Playwright, k6, Docker Compose.
-- Require 100% measurable first-party branch coverage as a target and final release gate. Gate Django/Python with pytest coverage.py --branch and authored React/TypeScript branch coverage. Use actual MySQL integration, model evaluation with held-out data, optimizer constraint/property tests and provider adapter simulations. Include meaningful assertions, negative/exception cases, documented generated/vendor-only exclusions, and separate validation of uninstrumented native/database paths. Do not claim metrics until measured.
-- Use unit, integration, contract, component, E2E, accessibility and visual tests. Run Playwright for browser screens in Chromium/Firefox/WebKit and native Flutter integration/device tests when applicable. Validate permission denial, responsive and low-network/error/offline states, loading/empty and revalidation.
-- Execute complete task and role workflows with five then ten independent concurrent local clients, actual backend/database/emulator, deterministic synthetic seed and competing-operation barriers. Exercise transaction races, duplicates, retries, concurrency, stale edits, permission changes, and post-run data invariants.
-- Run Docker-backed or emulator-compatible local smoke, baseline load (5/10 users), ramped stress, spike, soak and recovery tests with k6 or relevant local harness. Record actual p50/p95/p99, error rates, resource use, queue lag and data consistency. Simulate service outage, process restart, backup/restore and clean clone.
-- Record each failure and repro, fix root cause, add regression case and rerun suite. Verify security controls, request validation, auth, role scopes, CSRF/CSP where browser applies, injection, abuse limits, malicious/corrupt upload fixtures, secret scanning and prompt-injection controls for AI when used.
-- Include authentic project screenshots, test table (expected, actual, pass/fail), SRS traceability, benchmark results and verified clean setup in report. Retain private assessment material separately.
-
-## User journey
-
-Traveler creates trip with dates, budget and preferences, model ranks options and optimizer generates itinerary, traveler edits and rescores, sees weather/provenance, shares revocable plan and exports PDF/calendar; constrained cases, provider outage and authorization verified.
-
-## Domain risks
-
-Traveler preferences/location privacy, unauthorized shared links, invalid budget or time schedules, SSRF/provider key leak, prompt injection or hallucinated travel information, unsafe external provider data. Use clearly marked data and planning suggestions, not physical safety assurances.
-
-## Completion
-
-M9/M10 require actual measured results, zero unresolved release-blocking errors and reproducible demo. Verify private repo contents and assessment constraints before planned publication. 
-
-
----
-
-# Security and privacy engineering
-
-Plan controls during M1/M2, implement with each feature, test and document final evidence.
-
-- Use OWASP ASVS and MASVS as applicable. Model trust boundaries, domain threats, migration and data integrity. Enforce role, object and field-level scope, least privilege, typed validation/allowlisted projections, correct parameterized SQL/query APIs, output encoding and secure sessions.
-- Verify normalized unique emails and ownership, maintain disposable-domain risk list and false-positive review. Use strong password hashing (vetted library), rate limiting, MFA when feasible, recovery tokens, revocation and enumeration-resistant responses. Keep sensitive emails out of logs.
-- Protect web cookie-authenticated mutations with CSRF tokens/origin validation, fresh nonce CSP, secure headers/cookies, HTTPS where configured and CORS allowlists. For Flutter enforce Firebase server-side rules and scoped Supabase access, secure native storage and device permission handling.
-- Add per-user/IP/role quotas, throttling, resource limits, slow request/queue protection, temporary and reviewed permanent bans, blocklists and audit events. Validate authorization for every operation including background jobs and real-time connections.
-- Prevent SQL/NoSQL injection, XSS, SSRF, file/path traversal, unsafe deserialization, mass assignment/projection leakage, forged signatures and replay. Validate all inputs and use vetted hashing, signatures, encryption and fixed-point values as appropriate. No hardcoded keys or credentials.
-- Use idempotency, atomic conditional updates, transactions, unique constraints, optimistic versioning, retry/recovery and tests for races, duplicate submissions and partially failed operations.
-- Quarantine uploads, check size/type/magic bytes, reject corrupt/malformed files, cap archives, use ClamAV or appropriate local scanner before release, safe filenames/access authorization, fail closed if unavailable. Use harmless EICAR and synthetic negative fixtures.
-- For AI capabilities, validate data licensing and train/test splits, model provenance, uncertainty, privacy and versioned model artifacts. Treat uploaded documents and inputs as untrusted, test prompt-injection and data leak, enforce typed allowlisted tool actions and independent authorization/approval. Never execute arbitrary model output.
-- Configure secrets from environment, no secrets in Git, images or bundles. Run dependency scanning, SBOM, SAST, secret scan, container scans, least-privilege CI, pinned actions and backups. Protect private academic data/publication scope.
-
-## Project-specific risk
-
-Traveler preferences/location privacy, unauthorized shared links, invalid budget or time schedules, SSRF/provider key leak, prompt injection or hallucinated travel information, unsafe external provider data. Use clearly marked data and planning suggestions, not physical safety assurances.
-
-## Repository-level checks
-
-The initial repository-check workflow scans Git history with a pinned, digest-verified Gitleaks release and redacts findings. This supplements private-repository security features. Before public release, enable available GitHub secret scanning and private vulnerability reporting and verify repository permissions.
-
-## Final publication security
-
-Private until owner authorizes release on the planned date. Remove real student identifiers, confidential campus material, private assessment records, passwords, provider secrets, keys, signing files and restricted assets from public share. Verify actual Git history and permissions before visibility change. Use only authorized or synthetic datasets and original assets.
-
-References: [OWASP ASVS](https://asvs.owasp.org/), [OWASP MASVS](https://mas.owasp.org/), [OWASP File Upload](https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html).
-
-
----
-
-# Original semester project design
-
-Trailhatch — AI-powered travel planning and optimization.
-
-Research relevant product and Awwwards-inspired interfaces, document original visual decisions, prioritize actual user workflows and assessment scenarios, use appropriate typography and spacing, clear navigation, accessible tables/forms, mobile/responsive layout, light/dark theme where useful, usable error/loading/empty states and focus/accessibility.
-
-- Apply WCAG 2.2 AA target for public web surfaces and comprehensible accessible native flows for mobile. Use motion/3D only when purposeful with reduced-motion fallback.
-- Public site pages (if included) use semantic headings, clean slugs, breadcrumbs, correct 404, canonical metadata, JSON-LD matching visible content, sitemap/robots, gzip/Brotli, scoped cache invalidation and clearly indicated offline/reconnection.
-- Provide original logo and final screenshots from actual tested build. Capture aligned 2x2 or 3x3 image grid with alt text, accurate tech stack, architecture/ERD, walkthrough and real test evidence in README and project documentation.
-- No private data in screenshots, public docs, or assessment exports.
-
-[WCAG 2.2](https://www.w3.org/TR/WCAG22/) · [Awwwards mobile guidelines](https://www.awwwards.com/mobile-excellence-guidelines.pdf)
-
-
----
-
-# Aptech semester submission and planned publication
-
-| Item | Detail |
-|---|---|
-| Project | Trailhatch |
-| Term | 6th Semester (ADSE-II) |
-| Track label | Aptech DISM / ACCP |
-| Planned public release | **2028-08-01** (Asia/Karachi) |
-| Visibility until release | Private |
-| Graduation target | August 2028 |
-
-Six-month academic cycle ends 25 July 2028. A one-week completion/publication buffer aligns with the confirmed August 2028 graduation month. Exact August completion day is provisional.
-
-## Submission checklist
-
-- [ ] Obtain exact campus eProject brief and evaluation rubric from faculty.
-- [ ] Produce SRS (problem, roles, functional and non-functional requirements and traceability), DFD, UML/use-case/sequence, actual ERD/database dictionary, stack and architecture diagrams.
-- [ ] Build working original project with synthetic demo records, seeded users, clean installation instructions, user/admin flows and known limitations.
-- [ ] Document test matrix, actual unit/integration/E2E/coverage and stress reports, defects and regressions, security and data integrity checks.
-- [ ] Prepare report and presentation/demo in campus-required format, screenshots, final logo, source code and relevant APK/build deliverables. Use only authorized material and avoid exposing student identifiers.
-- [ ] Confirm actual semester completion and assessment outcome. Review Git history, dependencies/assets/licenses, secrets, dataset privacy and repo eligibility. Verify README/public docs/wiki reflect actual work.
-- [ ] Record planned release date. Owner changes GitHub visibility after verification and academic completion. Repository privacy is maintained during development.
-
-No automatic visibility change is scheduled. If academic schedule shifts, update this date, repository description, README and M10 milestone together.
+# Trailhatch
+
+> Personalized travel itinerary and budget planning.
+
+- [Home](https://trailhatch.ahmershah.dev/): Travel planning and itinerary tools.
+- [Explore](https://trailhatch.ahmershah.dev/explore/): Curated destinations and experiences.
+- [About](https://trailhatch.ahmershah.dev/about/)
+- [Contact](https://trailhatch.ahmershah.dev/contact/)
+- [Privacy policy](https://trailhatch.ahmershah.dev/privacy-policy/)
+- [Terms of service](https://trailhatch.ahmershah.dev/terms-of-service/)
+- [Refund policy](https://trailhatch.ahmershah.dev/refund-policy/)
+- [Photography credits](https://trailhatch.ahmershah.dev/credits/)
+
+Travelers can create an account, select dates and party size, set a USD budget and activity preferences, generate and edit an itinerary, save places, invite collaborators and export a PDF or calendar. Route suggestions use an illustrative catalogue and trained synthetic preference ranking.
+
+## Destinations
+
+- [The Dolomites](https://trailhatch.ahmershah.dev/explore/dolomites/): Alpine lakes, dramatic peaks and quiet mountain villages.
+  - Country: Italy. Region: Europe. Estimated daily expense per traveler: USD 85. Illustrative temperature range: 8–19°C.
+  - Lago di Braies (nature), estimated USD 0 per traveler, 120 minutes.
+  - Cortina old town (culture), estimated USD 0 per traveler, 90 minutes.
+  - Tre Cime trail (adventure), estimated USD 30 per traveler, 180 minutes.
+  - Local alpine lunch (food), estimated USD 25 per traveler, 60 minutes.
+  - Lake Misurina (nature), estimated USD 0 per traveler, 90 minutes.
+  - Falzarego cable car (adventure), estimated USD 35 per traveler, 120 minutes.
+  - San Candido village (culture), estimated USD 10 per traveler, 90 minutes.
+  - Val Gardena cafe (food), estimated USD 15 per traveler, 60 minutes.
+- [Kyoto](https://trailhatch.ahmershah.dev/explore/kyoto/): Timeless gardens, hillside shrines and intimate backstreets.
+  - Country: Japan. Region: Asia. Estimated daily expense per traveler: USD 65. Illustrative temperature range: 10–24°C.
+  - Fushimi Inari (culture), estimated USD 0 per traveler, 120 minutes.
+  - Nishiki Market (food), estimated USD 20 per traveler, 90 minutes.
+  - Arashiyama grove (nature), estimated USD 0 per traveler, 90 minutes.
+  - Kiyomizu area (culture), estimated USD 5 per traveler, 120 minutes.
+  - Philosopher’s Path (nature), estimated USD 0 per traveler, 90 minutes.
+  - Tea experience (food), estimated USD 25 per traveler, 60 minutes.
+  - Kurama foothills (adventure), estimated USD 15 per traveler, 180 minutes.
+  - Kyoto railway museum (culture), estimated USD 12 per traveler, 120 minutes.
+- [Hunza Valley](https://trailhatch.ahmershah.dev/explore/hunza/): Ancient forts, terraced orchards and the mighty Karakoram.
+  - Country: Pakistan. Region: Asia. Estimated daily expense per traveler: USD 32. Illustrative temperature range: 6–20°C.
+  - Baltit Fort (culture), estimated USD 6 per traveler, 90 minutes.
+  - Attabad Lake (nature), estimated USD 12 per traveler, 120 minutes.
+  - Karimabad bazaar (food), estimated USD 8 per traveler, 90 minutes.
+  - Altit village (culture), estimated USD 5 per traveler, 120 minutes.
+  - Passu viewpoint (nature), estimated USD 0 per traveler, 90 minutes.
+  - Hussaini walking bridge (adventure), estimated USD 4 per traveler, 90 minutes.
+  - Local apricot cafe (food), estimated USD 6 per traveler, 60 minutes.
+  - Eagle’s Nest viewpoint (nature), estimated USD 5 per traveler, 90 minutes.
+- [Lisbon](https://trailhatch.ahmershah.dev/explore/lisbon/): Sunlit tiled streets, ocean breezes and neighborhood cafés.
+  - Country: Portugal. Region: Europe. Estimated daily expense per traveler: USD 55. Illustrative temperature range: 14–25°C.
+  - Belém waterfront (nature), estimated USD 0 per traveler, 90 minutes.
+  - National Tile Museum (culture), estimated USD 10 per traveler, 120 minutes.
+  - Pastel de nata tasting (food), estimated USD 6 per traveler, 60 minutes.
+  - Alfama walk (culture), estimated USD 0 per traveler, 90 minutes.
+  - Oceanário (nature), estimated USD 25 per traveler, 120 minutes.
+  - Sintra woodland (adventure), estimated USD 15 per traveler, 180 minutes.
+  - Time Out Market (food), estimated USD 18 per traveler, 90 minutes.
+  - Gulbenkian gardens (nature), estimated USD 0 per traveler, 90 minutes.
+- [Paris](https://trailhatch.ahmershah.dev/explore/paris/): From riverside bookstalls to neighborhood bakeries and world-renowned collections, Paris rewards travelers who spend as much time wandering as they do visiting landmarks.
+  - Country: France. Region: Europe. Estimated daily expense per traveler: USD 105. Illustrative temperature range: 8–24°C.
+  - Louvre neighborhood (culture), estimated USD 25 per traveler, 150 minutes.
+  - Luxembourg Gardens (nature), estimated USD 0 per traveler, 90 minutes.
+  - Montmartre walk (adventure), estimated USD 0 per traveler, 100 minutes.
+  - Le Marais bakery stop (food), estimated USD 15 per traveler, 60 minutes.
+  - Seine riverside (nature), estimated USD 0 per traveler, 70 minutes.
+- [Rome](https://trailhatch.ahmershah.dev/explore/rome/): Ancient streets weave through piazzas, fountains and family-run trattorias. Build a route around the layers of Roman history and leave a little room for a long lunch.
+  - Country: Italy. Region: Europe. Estimated daily expense per traveler: USD 78. Illustrative temperature range: 12–29°C.
+  - Colosseum district (culture), estimated USD 20 per traveler, 120 minutes.
+  - Roman Forum (culture), estimated USD 18 per traveler, 120 minutes.
+  - Villa Borghese gardens (nature), estimated USD 0 per traveler, 90 minutes.
+  - Trastevere lunch (food), estimated USD 18 per traveler, 75 minutes.
+  - Piazza Navona (culture), estimated USD 0 per traveler, 60 minutes.
+- [Barcelona](https://trailhatch.ahmershah.dev/explore/barcelona/): Modernist façades, Mediterranean light and food markets set the rhythm of Barcelona. Explore the architectural landmarks, then trade the busy center for the shoreline.
+  - Country: Spain. Region: Europe. Estimated daily expense per traveler: USD 75. Illustrative temperature range: 13–26°C.
+  - Sagrada Família (culture), estimated USD 28 per traveler, 120 minutes.
+  - Park Güell (nature), estimated USD 12 per traveler, 100 minutes.
+  - La Boqueria market (food), estimated USD 15 per traveler, 75 minutes.
+  - Barceloneta promenade (nature), estimated USD 0 per traveler, 90 minutes.
+  - Gothic Quarter (culture), estimated USD 0 per traveler, 90 minutes.
+- [London](https://trailhatch.ahmershah.dev/explore/london/): London is a collection of villages connected by parks, museums and a historic river. Mix familiar landmarks with smaller markets and leafy streets.
+  - Country: United Kingdom. Region: Europe. Estimated daily expense per traveler: USD 120. Illustrative temperature range: 7–22°C.
+  - British Museum (culture), estimated USD 0 per traveler, 120 minutes.
+  - Hyde Park (nature), estimated USD 0 per traveler, 90 minutes.
+  - Borough Market (food), estimated USD 20 per traveler, 75 minutes.
+  - South Bank walk (nature), estimated USD 0 per traveler, 90 minutes.
+  - Greenwich riverside (culture), estimated USD 12 per traveler, 120 minutes.
+- [Amsterdam](https://trailhatch.ahmershah.dev/explore/amsterdam/): Canals, brick houses and artistic heritage make Amsterdam easy to explore at a gentle pace. Pedestrian streets and waterfront paths offer endless small discoveries.
+  - Country: Netherlands. Region: Europe. Estimated daily expense per traveler: USD 95. Illustrative temperature range: 7–21°C.
+  - Rijksmuseum (culture), estimated USD 25 per traveler, 120 minutes.
+  - Vondelpark (nature), estimated USD 0 per traveler, 90 minutes.
+  - Jordaan canal walk (culture), estimated USD 0 per traveler, 85 minutes.
+  - Albert Cuyp Market (food), estimated USD 15 per traveler, 60 minutes.
+  - Canal cruise (adventure), estimated USD 22 per traveler, 90 minutes.
+- [Edinburgh](https://trailhatch.ahmershah.dev/explore/edinburgh/): A dramatic skyline above narrow closes, literary cafés and quiet gardens. Edinburgh feels intimate despite its theatrical architecture and rugged surroundings.
+  - Country: United Kingdom. Region: Europe. Estimated daily expense per traveler: USD 75. Illustrative temperature range: 5–19°C.
+  - Royal Mile (culture), estimated USD 0 per traveler, 100 minutes.
+  - Arthur’s Seat (adventure), estimated USD 0 per traveler, 150 minutes.
+  - Princes Street Gardens (nature), estimated USD 0 per traveler, 70 minutes.
+  - Stockbridge café (food), estimated USD 15 per traveler, 60 minutes.
+  - National Museum (culture), estimated USD 0 per traveler, 120 minutes.
+- [Copenhagen](https://trailhatch.ahmershah.dev/explore/copenhagen/): Harbor baths, modern architecture and colorful waterfronts create a city built around everyday design. Spend time with its food culture and relaxed local neighborhoods.
+  - Country: Denmark. Region: Europe. Estimated daily expense per traveler: USD 115. Illustrative temperature range: 5–20°C.
+  - Nyhavn waterfront (culture), estimated USD 0 per traveler, 80 minutes.
+  - Botanical Garden (nature), estimated USD 10 per traveler, 90 minutes.
+  - Torvehallerne food hall (food), estimated USD 20 per traveler, 60 minutes.
+  - Designmuseum area (culture), estimated USD 18 per traveler, 100 minutes.
+  - Harbor cycle route (adventure), estimated USD 20 per traveler, 120 minutes.
+- [Prague](https://trailhatch.ahmershah.dev/explore/prague/): Spire-lined streets, stone bridges and riverside gardens frame a city that feels like an open-air architectural collection. Wander beyond the old square to find its local rhythm.
+  - Country: Czechia. Region: Europe. Estimated daily expense per traveler: USD 52. Illustrative temperature range: 5–23°C.
+  - Charles Bridge (culture), estimated USD 0 per traveler, 70 minutes.
+  - Prague Castle district (culture), estimated USD 18 per traveler, 120 minutes.
+  - Letná Park (nature), estimated USD 0 per traveler, 90 minutes.
+  - Old Town café (food), estimated USD 12 per traveler, 60 minutes.
+  - Petřín hillside (adventure), estimated USD 8 per traveler, 120 minutes.
+- [Vienna](https://trailhatch.ahmershah.dev/explore/vienna/): Imperial architecture meets contemporary arts, garden walks and café traditions. Vienna is a natural fit for travelers who enjoy museums and long coffee breaks.
+  - Country: Austria. Region: Europe. Estimated daily expense per traveler: USD 78. Illustrative temperature range: 6–23°C.
+  - MuseumsQuartier (culture), estimated USD 18 per traveler, 120 minutes.
+  - Schönbrunn gardens (nature), estimated USD 0 per traveler, 100 minutes.
+  - Traditional coffeehouse (food), estimated USD 15 per traveler, 60 minutes.
+  - Prater park (nature), estimated USD 0 per traveler, 90 minutes.
+  - Belvedere grounds (culture), estimated USD 18 per traveler, 100 minutes.
+- [Budapest](https://trailhatch.ahmershah.dev/explore/budapest/): The Danube joins two different cityscapes, with hilltop views, ornate baths and lively markets. Take the river as your guide while discovering each side.
+  - Country: Hungary. Region: Europe. Estimated daily expense per traveler: USD 48. Illustrative temperature range: 6–25°C.
+  - Fisherman’s Bastion (culture), estimated USD 5 per traveler, 90 minutes.
+  - Margaret Island (nature), estimated USD 0 per traveler, 100 minutes.
+  - Central Market Hall (food), estimated USD 12 per traveler, 70 minutes.
+  - Széchenyi bath (adventure), estimated USD 28 per traveler, 120 minutes.
+  - Danube promenade (nature), estimated USD 0 per traveler, 90 minutes.
+- [Athens](https://trailhatch.ahmershah.dev/explore/athens/): Classical ruins rise above energetic contemporary neighborhoods. Combine archaeology, rooftop views and Greek specialties, building generous breaks into warmer days.
+  - Country: Greece. Region: Europe. Estimated daily expense per traveler: USD 58. Illustrative temperature range: 12–29°C.
+  - Acropolis (culture), estimated USD 20 per traveler, 120 minutes.
+  - National Garden (nature), estimated USD 0 per traveler, 80 minutes.
+  - Monastiraki food walk (food), estimated USD 15 per traveler, 75 minutes.
+  - Acropolis Museum (culture), estimated USD 15 per traveler, 120 minutes.
+  - Lycabettus viewpoint (adventure), estimated USD 10 per traveler, 100 minutes.
+- [Reykjavík](https://trailhatch.ahmershah.dev/explore/reykjavik/): Colorful low-rise streets sit between the sea, volcanic landscapes and the distant mountains. A city break can blend Icelandic food and culture with wide-open nature.
+  - Country: Iceland. Region: Europe. Estimated daily expense per traveler: USD 135. Illustrative temperature range: 0–14°C.
+  - Harpa waterfront (culture), estimated USD 0 per traveler, 80 minutes.
+  - Hallgrímskirkja area (culture), estimated USD 10 per traveler, 70 minutes.
+  - Tjörnin lakeside (nature), estimated USD 0 per traveler, 60 minutes.
+  - Local seafood lunch (food), estimated USD 32 per traveler, 75 minutes.
+  - Perlan viewpoint (nature), estimated USD 28 per traveler, 120 minutes.
+- [Interlaken](https://trailhatch.ahmershah.dev/explore/interlaken/): Between two luminous lakes and a backdrop of alpine peaks, Interlaken is a gateway to scenic rail journeys and lakeside afternoons.
+  - Country: Switzerland. Region: Europe. Estimated daily expense per traveler: USD 122. Illustrative temperature range: 6–22°C.
+  - Höhematte park (nature), estimated USD 0 per traveler, 60 minutes.
+  - Lake Thun shoreline (nature), estimated USD 0 per traveler, 100 minutes.
+  - Harder Kulm viewpoint (adventure), estimated USD 38 per traveler, 120 minutes.
+  - Swiss fondue lunch (food), estimated USD 32 per traveler, 70 minutes.
+  - Unterseen village (culture), estimated USD 0 per traveler, 75 minutes.
+- [Istanbul](https://trailhatch.ahmershah.dev/explore/istanbul/): Ferries cross a city straddling two continents. Layer historic landmarks, bustling bazaars and tea stops into a journey guided by the Bosphorus.
+  - Country: Türkiye. Region: Europe. Estimated daily expense per traveler: USD 48. Illustrative temperature range: 9–26°C.
+  - Sultanahmet square (culture), estimated USD 0 per traveler, 120 minutes.
+  - Grand Bazaar (culture), estimated USD 0 per traveler, 100 minutes.
+  - Bosphorus ferry (nature), estimated USD 10 per traveler, 90 minutes.
+  - Kadıköy food market (food), estimated USD 15 per traveler, 75 minutes.
+  - Galata neighborhood (adventure), estimated USD 10 per traveler, 100 minutes.
+- [Tokyo](https://trailhatch.ahmershah.dev/explore/tokyo/): Neon streets give way to peaceful shrines and compact neighborhood restaurants. Tokyo rewards plans built around districts, with time to explore the smaller side streets.
+  - Country: Japan. Region: Asia. Estimated daily expense per traveler: USD 82. Illustrative temperature range: 9–25°C.
+  - Senso-ji (culture), estimated USD 0 per traveler, 90 minutes.
+  - Ueno Park (nature), estimated USD 0 per traveler, 100 minutes.
+  - Tsukiji outer market (food), estimated USD 22 per traveler, 80 minutes.
+  - Shibuya walk (adventure), estimated USD 0 per traveler, 90 minutes.
+  - Meiji Shrine (culture), estimated USD 0 per traveler, 90 minutes.
+- [Seoul](https://trailhatch.ahmershah.dev/explore/seoul/): Ancient palace courtyards sit beside creative districts, mountain viewpoints and exceptional street food. Seoul's variety suits a balanced urban itinerary.
+  - Country: South Korea. Region: Asia. Estimated daily expense per traveler: USD 65. Illustrative temperature range: 7–24°C.
+  - Gyeongbokgung Palace (culture), estimated USD 4 per traveler, 120 minutes.
+  - Cheonggyecheon stream (nature), estimated USD 0 per traveler, 90 minutes.
+  - Gwangjang Market (food), estimated USD 14 per traveler, 75 minutes.
+  - Namsan trail (adventure), estimated USD 0 per traveler, 130 minutes.
+  - Insadong lanes (culture), estimated USD 0 per traveler, 80 minutes.
+- [Bangkok](https://trailhatch.ahmershah.dev/explore/bangkok/): Golden temples, river traffic and a remarkable food scene create a city of contrasts. Water routes reveal another perspective on Bangkok's lively neighborhoods.
+  - Country: Thailand. Region: Asia. Estimated daily expense per traveler: USD 38. Illustrative temperature range: 24–34°C.
+  - Grand Palace area (culture), estimated USD 15 per traveler, 120 minutes.
+  - Wat Pho (culture), estimated USD 8 per traveler, 90 minutes.
+  - Chinatown food stalls (food), estimated USD 12 per traveler, 80 minutes.
+  - Lumphini Park (nature), estimated USD 0 per traveler, 90 minutes.
+  - Chao Phraya ferry (adventure), estimated USD 4 per traveler, 90 minutes.
+- [Chiang Mai](https://trailhatch.ahmershah.dev/explore/chiang-mai/): A walled old city, green mountain foothills and centuries-old temples make Chiang Mai a slower cultural escape. Discover local craft and northern Thai food.
+  - Country: Thailand. Region: Asia. Estimated daily expense per traveler: USD 30. Illustrative temperature range: 18–31°C.
+  - Wat Chedi Luang (culture), estimated USD 3 per traveler, 90 minutes.
+  - Old City lanes (culture), estimated USD 0 per traveler, 80 minutes.
+  - Khao soi lunch (food), estimated USD 7 per traveler, 60 minutes.
+  - Doi Suthep viewpoint (adventure), estimated USD 9 per traveler, 130 minutes.
+  - Royal Park Rajapruek (nature), estimated USD 8 per traveler, 100 minutes.
+- [Singapore](https://trailhatch.ahmershah.dev/explore/singapore/): Futuristic gardens, heritage shophouses and hawker centers make Singapore a compact cultural and culinary showcase with abundant green spaces.
+  - Country: Singapore. Region: Asia. Estimated daily expense per traveler: USD 92. Illustrative temperature range: 25–32°C.
+  - Gardens by the Bay (nature), estimated USD 25 per traveler, 130 minutes.
+  - National Gallery (culture), estimated USD 18 per traveler, 120 minutes.
+  - Maxwell Food Centre (food), estimated USD 10 per traveler, 60 minutes.
+  - Botanic Gardens (nature), estimated USD 0 per traveler, 90 minutes.
+  - Marina Bay promenade (adventure), estimated USD 0 per traveler, 90 minutes.
+- [Hanoi](https://trailhatch.ahmershah.dev/explore/hanoi/): Lakes, bustling lanes and quiet temple courtyards anchor Hanoi's old-meets-new character. Its coffee culture and regional cooking make exploration especially rewarding.
+  - Country: Vietnam. Region: Asia. Estimated daily expense per traveler: USD 28. Illustrative temperature range: 16–30°C.
+  - Hoàn Kiếm Lake (nature), estimated USD 0 per traveler, 75 minutes.
+  - Temple of Literature (culture), estimated USD 3 per traveler, 90 minutes.
+  - Old Quarter food trail (food), estimated USD 9 per traveler, 90 minutes.
+  - West Lake promenade (nature), estimated USD 0 per traveler, 90 minutes.
+  - Vietnamese coffee stop (food), estimated USD 5 per traveler, 60 minutes.
+- [Hội An](https://trailhatch.ahmershah.dev/explore/hoi-an/): Lantern-lit alleys, ochre houses, riverside cafes and nearby beaches make Hội An a gentle contrast to Vietnam's larger cities.
+  - Country: Vietnam. Region: Asia. Estimated daily expense per traveler: USD 30. Illustrative temperature range: 21–32°C.
+  - Ancient Town (culture), estimated USD 6 per traveler, 120 minutes.
+  - An Bang beach (nature), estimated USD 0 per traveler, 100 minutes.
+  - Central Market (food), estimated USD 10 per traveler, 75 minutes.
+  - Tra Que village (adventure), estimated USD 8 per traveler, 120 minutes.
+  - Riverside lantern walk (culture), estimated USD 0 per traveler, 60 minutes.
+- [Bali](https://trailhatch.ahmershah.dev/explore/bali/): Rice terraces, ocean cliffs and richly layered traditions create diverse travel experiences within one island. Pick a base carefully to make transfers manageable.
+  - Country: Indonesia. Region: Asia. Estimated daily expense per traveler: USD 45. Illustrative temperature range: 24–31°C.
+  - Ubud art market (culture), estimated USD 0 per traveler, 90 minutes.
+  - Tegallalang terraces (nature), estimated USD 6 per traveler, 120 minutes.
+  - Balinese cooking experience (food), estimated USD 28 per traveler, 120 minutes.
+  - Campuhan Ridge walk (adventure), estimated USD 0 per traveler, 100 minutes.
+  - Sanur beachfront (nature), estimated USD 0 per traveler, 100 minutes.
+- [Kuala Lumpur](https://trailhatch.ahmershah.dev/explore/kuala-lumpur/): Towering skylines rise above old shophouses, parks and markets. Kuala Lumpur brings together diverse cuisines and an accessible network of urban exploration.
+  - Country: Malaysia. Region: Asia. Estimated daily expense per traveler: USD 40. Illustrative temperature range: 24–32°C.
+  - KLCC park (nature), estimated USD 0 per traveler, 80 minutes.
+  - Islamic Arts Museum (culture), estimated USD 6 per traveler, 120 minutes.
+  - Jalan Alor food street (food), estimated USD 12 per traveler, 75 minutes.
+  - Batu Caves (adventure), estimated USD 5 per traveler, 120 minutes.
+  - Central Market (culture), estimated USD 0 per traveler, 80 minutes.
+- [Kathmandu](https://trailhatch.ahmershah.dev/explore/kathmandu/): Temples, intricate carved courtyards and Himalayan influences make Kathmandu a richly textured cultural base. Its heritage is best absorbed through focused neighborhood walks.
+  - Country: Nepal. Region: Asia. Estimated daily expense per traveler: USD 28. Illustrative temperature range: 9–25°C.
+  - Durbar Square (culture), estimated USD 10 per traveler, 120 minutes.
+  - Boudhanath Stupa (culture), estimated USD 4 per traveler, 90 minutes.
+  - Garden of Dreams (nature), estimated USD 4 per traveler, 70 minutes.
+  - Momo tasting (food), estimated USD 8 per traveler, 60 minutes.
+  - Swayambhunath hill (adventure), estimated USD 3 per traveler, 100 minutes.
+- [Pokhara](https://trailhatch.ahmershah.dev/explore/pokhara/): Lakeside cafés overlook the foothills of the Annapurna range. Pokhara is ideal for gentle exploration, sunrise viewpoints and days spent close to the water.
+  - Country: Nepal. Region: Asia. Estimated daily expense per traveler: USD 28. Illustrative temperature range: 12–27°C.
+  - Phewa Lake shore (nature), estimated USD 0 per traveler, 90 minutes.
+  - World Peace Pagoda (culture), estimated USD 0 per traveler, 100 minutes.
+  - Lakeside café (food), estimated USD 8 per traveler, 65 minutes.
+  - Sarangkot viewpoint (adventure), estimated USD 8 per traveler, 120 minutes.
+  - Mountain Museum (culture), estimated USD 5 per traveler, 100 minutes.
+- [Skardu](https://trailhatch.ahmershah.dev/explore/skardu/): High-altitude lakes, dramatic rock formations and quiet Balti villages make Skardu an unforgettable gateway to the Karakoram landscape.
+  - Country: Pakistan. Region: Asia. Estimated daily expense per traveler: USD 30. Illustrative temperature range: 4–22°C.
+  - Upper Kachura Lake (nature), estimated USD 5 per traveler, 120 minutes.
+  - Shigar Fort (culture), estimated USD 6 per traveler, 100 minutes.
+  - Katpana desert (adventure), estimated USD 0 per traveler, 100 minutes.
+  - Balti lunch (food), estimated USD 7 per traveler, 60 minutes.
+  - Satpara Lake viewpoint (nature), estimated USD 3 per traveler, 90 minutes.
+- [Lahore](https://trailhatch.ahmershah.dev/explore/lahore/): Mughal architecture, vibrant bazaars and rich Punjabi cuisine define Lahore. Explore its monumental heritage and find time for gardens and local food.
+  - Country: Pakistan. Region: Asia. Estimated daily expense per traveler: USD 25. Illustrative temperature range: 12–35°C.
+  - Lahore Fort (culture), estimated USD 3 per traveler, 120 minutes.
+  - Badshahi Mosque area (culture), estimated USD 0 per traveler, 90 minutes.
+  - Food Street (food), estimated USD 10 per traveler, 75 minutes.
+  - Shalimar Gardens (nature), estimated USD 2 per traveler, 90 minutes.
+  - Lahore Museum (culture), estimated USD 2 per traveler, 90 minutes.
+- [Baku](https://trailhatch.ahmershah.dev/explore/baku/): Stone lanes in the old city contrast with futuristic architecture and the broad Caspian waterfront. Baku is compact enough for a varied short break.
+  - Country: Azerbaijan. Region: Asia. Estimated daily expense per traveler: USD 45. Illustrative temperature range: 8–27°C.
+  - Icherisheher (culture), estimated USD 0 per traveler, 100 minutes.
+  - Baku Boulevard (nature), estimated USD 0 per traveler, 90 minutes.
+  - Local plov lunch (food), estimated USD 14 per traveler, 65 minutes.
+  - Heydar Aliyev Center (culture), estimated USD 12 per traveler, 120 minutes.
+  - Highland Park (adventure), estimated USD 0 per traveler, 75 minutes.
+- [Dubai](https://trailhatch.ahmershah.dev/explore/dubai/): Futuristic towers, traditional creekside districts and desert landscapes coexist in Dubai. A thoughtful itinerary balances the big sights with smaller cultural discoveries.
+  - Country: United Arab Emirates. Region: Asia. Estimated daily expense per traveler: USD 105. Illustrative temperature range: 19–34°C.
+  - Al Fahidi district (culture), estimated USD 0 per traveler, 100 minutes.
+  - Dubai Creek abra (adventure), estimated USD 2 per traveler, 45 minutes.
+  - Spice souk food stop (food), estimated USD 15 per traveler, 75 minutes.
+  - Marina waterfront (nature), estimated USD 0 per traveler, 90 minutes.
+  - Burj Khalifa district (culture), estimated USD 40 per traveler, 120 minutes.
+- [Tbilisi](https://trailhatch.ahmershah.dev/explore/tbilisi/): Painted balconies, hilltop churches and the Mtkvari river lend Tbilisi a relaxed, artistic atmosphere. Its food and hospitality are central to the city experience.
+  - Country: Georgia. Region: Asia. Estimated daily expense per traveler: USD 38. Illustrative temperature range: 7–25°C.
+  - Old Town balconies (culture), estimated USD 0 per traveler, 100 minutes.
+  - Rike Park (nature), estimated USD 0 per traveler, 70 minutes.
+  - Khachapuri lunch (food), estimated USD 12 per traveler, 60 minutes.
+  - Narikala viewpoint (adventure), estimated USD 5 per traveler, 100 minutes.
+  - Georgian National Museum (culture), estimated USD 8 per traveler, 100 minutes.
+- [Marrakech](https://trailhatch.ahmershah.dev/explore/marrakech/): Rose-hued city walls, fragrant gardens and a maze of markets define Marrakech. Make space for slower mornings and the medina's intricate craft traditions.
+  - Country: Morocco. Region: Africa. Estimated daily expense per traveler: USD 42. Illustrative temperature range: 12–30°C.
+  - Bahia Palace (culture), estimated USD 8 per traveler, 90 minutes.
+  - Majorelle Garden (nature), estimated USD 16 per traveler, 100 minutes.
+  - Medina food tasting (food), estimated USD 15 per traveler, 75 minutes.
+  - Jemaa el-Fnaa square (culture), estimated USD 0 per traveler, 90 minutes.
+  - Menara gardens (nature), estimated USD 0 per traveler, 75 minutes.
+- [Cape Town](https://trailhatch.ahmershah.dev/explore/cape-town/): Ocean roads curve beneath Table Mountain while gardens, markets and distinctive neighborhoods reveal the city's cultural variety. Mix coastal walks with scenic viewpoints.
+  - Country: South Africa. Region: Africa. Estimated daily expense per traveler: USD 62. Illustrative temperature range: 11–25°C.
+  - Table Mountain viewpoint (adventure), estimated USD 28 per traveler, 150 minutes.
+  - Kirstenbosch gardens (nature), estimated USD 12 per traveler, 120 minutes.
+  - Bo-Kaap neighborhood (culture), estimated USD 0 per traveler, 80 minutes.
+  - V&A Waterfront market (food), estimated USD 16 per traveler, 75 minutes.
+  - Sea Point promenade (nature), estimated USD 0 per traveler, 90 minutes.
+- [Zanzibar](https://trailhatch.ahmershah.dev/explore/zanzibar/): Spice-scented streets in Stone Town open onto the Indian Ocean. Swahili heritage and wide beaches provide a relaxed island itinerary.
+  - Country: Tanzania. Region: Africa. Estimated daily expense per traveler: USD 50. Illustrative temperature range: 24–31°C.
+  - Stone Town walk (culture), estimated USD 0 per traveler, 100 minutes.
+  - Forodhani gardens (food), estimated USD 10 per traveler, 70 minutes.
+  - Spice farm tour (culture), estimated USD 16 per traveler, 120 minutes.
+  - Nungwi beach (nature), estimated USD 0 per traveler, 120 minutes.
+  - Dhow sunset trip (adventure), estimated USD 25 per traveler, 100 minutes.
+- [Cairo](https://trailhatch.ahmershah.dev/explore/cairo/): The Nile links one of the world's great historical cities. Ancient monuments, museums and bustling market streets create a journey through millennia of heritage.
+  - Country: Egypt. Region: Africa. Estimated daily expense per traveler: USD 38. Illustrative temperature range: 14–33°C.
+  - Giza pyramid plateau (culture), estimated USD 18 per traveler, 150 minutes.
+  - Egyptian Museum (culture), estimated USD 12 per traveler, 120 minutes.
+  - Khan el-Khalili (food), estimated USD 12 per traveler, 75 minutes.
+  - Al-Azhar Park (nature), estimated USD 3 per traveler, 90 minutes.
+  - Nile boat trip (adventure), estimated USD 15 per traveler, 90 minutes.
+- [New York City](https://trailhatch.ahmershah.dev/explore/new-york/): Skyscrapers, neighborhood bakeries, world-class museums and waterfront parks bring an unmatched energy to New York. Choose one area at a time to enjoy it fully.
+  - Country: United States. Region: North America. Estimated daily expense per traveler: USD 155. Illustrative temperature range: 7–26°C.
+  - Metropolitan Museum (culture), estimated USD 30 per traveler, 150 minutes.
+  - Central Park (nature), estimated USD 0 per traveler, 120 minutes.
+  - Chelsea Market (food), estimated USD 22 per traveler, 75 minutes.
+  - High Line (nature), estimated USD 0 per traveler, 90 minutes.
+  - Brooklyn Bridge walk (adventure), estimated USD 0 per traveler, 90 minutes.
+- [Vancouver](https://trailhatch.ahmershah.dev/explore/vancouver/): With ocean, forests and mountains at its doorstep, Vancouver makes the transition from an urban café to a nature trail feel effortless.
+  - Country: Canada. Region: North America. Estimated daily expense per traveler: USD 96. Illustrative temperature range: 7–22°C.
+  - Stanley Park seawall (nature), estimated USD 0 per traveler, 120 minutes.
+  - Granville Island Market (food), estimated USD 22 per traveler, 75 minutes.
+  - Museum of Anthropology (culture), estimated USD 18 per traveler, 120 minutes.
+  - Capilano canyon (adventure), estimated USD 45 per traveler, 150 minutes.
+  - English Bay (nature), estimated USD 0 per traveler, 90 minutes.
+- [Banff](https://trailhatch.ahmershah.dev/explore/banff/): Turquoise glacial lakes, forested trails and snow-dusted peaks set the stage for a classic Rocky Mountain escape.
+  - Country: Canada. Region: North America. Estimated daily expense per traveler: USD 118. Illustrative temperature range: 0–20°C.
+  - Bow Falls (nature), estimated USD 0 per traveler, 90 minutes.
+  - Lake Louise shoreline (nature), estimated USD 0 per traveler, 120 minutes.
+  - Banff town galleries (culture), estimated USD 0 per traveler, 75 minutes.
+  - Local mountain lunch (food), estimated USD 25 per traveler, 70 minutes.
+  - Sulphur Mountain gondola (adventure), estimated USD 55 per traveler, 120 minutes.
+- [Mexico City](https://trailhatch.ahmershah.dev/explore/mexico-city/): A creative metropolis rich in murals, gardens, archaeology and unforgettable neighborhood kitchens. Mexico City rewards both cultural curiosity and unhurried park days.
+  - Country: Mexico. Region: North America. Estimated daily expense per traveler: USD 52. Illustrative temperature range: 12–24°C.
+  - National Anthropology Museum (culture), estimated USD 8 per traveler, 140 minutes.
+  - Chapultepec Park (nature), estimated USD 0 per traveler, 100 minutes.
+  - Roma food markets (food), estimated USD 15 per traveler, 80 minutes.
+  - Coyoacán plazas (culture), estimated USD 0 per traveler, 100 minutes.
+  - Historic center walk (adventure), estimated USD 0 per traveler, 100 minutes.
+- [Cusco](https://trailhatch.ahmershah.dev/explore/cusco/): Inca stonework, colonial squares and Andean hills surround Cusco. It is a thoughtful starting place for exploring the cultural landscapes of the Sacred Valley.
+  - Country: Peru. Region: South America. Estimated daily expense per traveler: USD 38. Illustrative temperature range: 6–21°C.
+  - Plaza de Armas (culture), estimated USD 0 per traveler, 80 minutes.
+  - Sacsayhuamán (culture), estimated USD 18 per traveler, 120 minutes.
+  - San Pedro Market (food), estimated USD 8 per traveler, 75 minutes.
+  - San Blas hillside (adventure), estimated USD 0 per traveler, 90 minutes.
+  - Sacred Valley viewpoint (nature), estimated USD 15 per traveler, 150 minutes.
+- [Rio de Janeiro](https://trailhatch.ahmershah.dev/explore/rio/): Forest-covered peaks meet broad sandy beaches in Rio. Music, scenic viewpoints and outdoor culture make an itinerary that naturally alternates city and sea.
+  - Country: Brazil. Region: South America. Estimated daily expense per traveler: USD 60. Illustrative temperature range: 20–31°C.
+  - Sugarloaf Mountain (adventure), estimated USD 32 per traveler, 120 minutes.
+  - Copacabana promenade (nature), estimated USD 0 per traveler, 90 minutes.
+  - Museum of Tomorrow (culture), estimated USD 7 per traveler, 120 minutes.
+  - Botanical Garden (nature), estimated USD 12 per traveler, 100 minutes.
+  - Local Brazilian lunch (food), estimated USD 15 per traveler, 75 minutes.
+- [Queenstown](https://trailhatch.ahmershah.dev/explore/queenstown/): Lake Wakatipu and the Remarkables provide a backdrop to waterfront cafés, hikes and outdoor adventures. A flexible itinerary leaves time for both active days and scenic pauses.
+  - Country: New Zealand. Region: Oceania. Estimated daily expense per traveler: USD 98. Illustrative temperature range: 5–22°C.
+  - Lake Wakatipu walkway (nature), estimated USD 0 per traveler, 90 minutes.
+  - Skyline gondola (adventure), estimated USD 42 per traveler, 120 minutes.
+  - Queenstown Gardens (nature), estimated USD 0 per traveler, 75 minutes.
+  - Lakeside lunch (food), estimated USD 24 per traveler, 70 minutes.
+  - Arrowtown heritage walk (culture), estimated USD 0 per traveler, 120 minutes.
+- [Sydney](https://trailhatch.ahmershah.dev/explore/sydney/): A sparkling harbor, coastal walks and creative neighborhoods shape an outdoor-oriented city break. Mix waterfront icons with garden trails and food destinations.
+  - Country: Australia. Region: Oceania. Estimated daily expense per traveler: USD 108. Illustrative temperature range: 13–26°C.
+  - Opera House precinct (culture), estimated USD 0 per traveler, 90 minutes.
+  - Royal Botanic Garden (nature), estimated USD 0 per traveler, 100 minutes.
+  - Bondi coastal path (adventure), estimated USD 0 per traveler, 150 minutes.
+  - The Rocks food stop (food), estimated USD 24 per traveler, 70 minutes.
+  - Manly ferry and beach (nature), estimated USD 12 per traveler, 120 minutes.
+
+Catalogue costs, weather ranges and schedules are illustrative estimates. Private trips require authorization.

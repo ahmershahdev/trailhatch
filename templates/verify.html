@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="wrap section verify-layout">
+  <div class="verify-card panel premium-form">
+    <div class="verify-symbol" aria-hidden="true">✉</div>
+    <p class="eyebrow">ONE SMALL STEP</p>
+    <h1>Check your <em>inbox.</em></h1>
+    <p>Enter the six-digit code sent to <strong>{{ email }}</strong> to verify your email.</p>
+    <p class="form-note">The most recent code expires after 10 minutes and can be used once. After five incorrect attempts, request another code.</p>
+    {% if local_mail %}<p class="local-mail-note">Development mode: messages are saved to the project's private <code>.local/mail</code> folder.</p>{% endif %}
+    <form method="post" class="verification-form">
+      {% csrf_token %}
+      {{ form.non_field_errors }}{{ form.code.errors }}{{ form.code.label_tag }}{{ form.code }}
+      {% include 'captcha.html' %}
+      <button class="button" type="submit" name="action" value="verify">Verify email ↗</button>
+      <button class="text-button resend-button" type="submit" name="action" value="resend" formnovalidate>Send a new code</button>
+    </form>
+    <a class="quiet-link" href="{% url 'login' %}">Back to sign in</a>
+  </div>
+</section>
+{% endblock %}

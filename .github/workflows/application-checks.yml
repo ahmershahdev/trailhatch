@@ -1,0 +1,63 @@
+name: Application checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  local:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: pip install -r requirements-dev.txt
+      - run: npm ci && npm run build
+        working-directory: frontend
+      - run: python manage.py check
+      - run: python manage.py makemigrations --check --dry-run
+      - run: coverage run --branch --source=journeys,trailhatch --omit='*/migrations/*,*/tests.py' manage.py test journeys
+      - run: coverage report --show-missing
+      - run: python manage.py collectstatic --noinput
+      - run: python manage.py evaluate_model
+  mysql:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ROOT_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+          MYSQL_ROOT_HOST: '%'
+          MYSQL_DATABASE: trailhatch_ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h 127.0.0.1"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+    env:
+      MYSQL_DATABASE: trailhatch_ci
+      MYSQL_USER: root
+      MYSQL_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
+      MYSQL_HOST: 127.0.0.1
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: sudo apt-get update && sudo apt-get install -y default-libmysqlclient-dev pkg-config
+      - run: pip install -r requirements-production.txt
+      - run: python manage.py migrate
+      - run: python manage.py test journeys

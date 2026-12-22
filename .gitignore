@@ -32,3 +32,7 @@ __pycache__/
 .pytest_cache/
 .coverage
 htmlcov/
+db.sqlite3
+db.sqlite3-*
+staticfiles/
+static/trailhatch/frontend/

@@ -19,15 +19,27 @@ if ($LASTEXITCODE -ne 0) {
 $mapping = [ordered]@{
     'docs/wiki/Home.md' = 'Home.md'
     'docs/wiki/_Sidebar.md' = '_Sidebar.md'
+    'docs/wiki/Setup.md' = 'Setup.md'
     'docs/ROADMAP.md' = 'Roadmap.md'
     'docs/ARCHITECTURE.md' = 'Architecture.md'
+    'docs/STACK.md' = 'Stack.md'
     'docs/DESIGN.md' = 'Design.md'
     'docs/SECURITY-ENGINEERING.md' = 'Security.md'
+    'docs/SEO.md' = 'SEO.md'
     'docs/QUALITY.md' = 'Quality.md'
     'docs/SUBMISSION.md' = 'Submission.md'
+    'docs/IMPLEMENTATION.md' = 'Implementation.md'
+    'CHANGELOG.md' = 'Changelog.md'
+    'static/trailhatch/mark.svg' = 'mark.svg'
 }
 foreach ($source in $mapping.Keys) {
     Copy-Item -LiteralPath (Join-Path $repoRoot $source) -Destination (Join-Path $wikiClone $mapping[$source])
+}
+$screenshotDirectory = Join-Path $wikiClone 'screenshots'
+New-Item -ItemType Directory -Path $screenshotDirectory -Force | Out-Null
+$screenshots = Get-ChildItem -LiteralPath (Join-Path $repoRoot 'docs/screenshots') -Filter '*.webp' -File
+foreach ($screenshot in $screenshots) {
+    Copy-Item -LiteralPath $screenshot.FullName -Destination $screenshotDirectory
 }
 git -C $wikiClone status --short
 if (-not $Push) {
@@ -35,7 +47,8 @@ if (-not $Push) {
     return
 }
 
-git -C $wikiClone add -- Home.md _Sidebar.md Roadmap.md Architecture.md Design.md Security.md Quality.md Submission.md
+$wikiPaths = @($mapping.Values) + @($screenshots | ForEach-Object { "screenshots/$($_.Name)" })
+git -C $wikiClone add -- @wikiPaths
 if ($LASTEXITCODE -ne 0) { throw 'Wiki staging failed.' }
 
 git -C $wikiClone diff --cached --quiet

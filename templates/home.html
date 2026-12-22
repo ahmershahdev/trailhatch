@@ -1,0 +1,28 @@
+{% extends "base.html" %}{% load static %}
+{% block content %}
+<section class="wrap journey-hero">
+  <img class="journey-hero-image" src="{% static 'trailhatch/images/dolomites.webp' %}" alt="Alpine peaks reflected in a lake in the Dolomites" fetchpriority="high">
+  <div class="journey-hero-content">
+    <p class="eyebrow"><span class="dot"></span> TRAVEL, YOUR WAY</p>
+    <h1>The world is<br>yours to <em>wander.</em></h1>
+    <p>Discover extraordinary places and build a journey around the things that inspire you. One itinerary, made entirely yours.</p>
+    <div class="hero-actions"><a class="button light" href="{% url 'create_trip' %}">Build my itinerary ↗</a><a class="hero-text-link" href="{% url 'explore' %}">Explore destinations →</a></div>
+  </div>
+  <div class="hero-image-caption"><span>46° 41′ N / 12° 05′ E</span><a href="{% url 'destination' 'dolomites' %}">The Dolomites, Italy ↗</a></div>
+  <div class="journey-stamp"><span>Discover</span><strong>{{ destination_count }}</strong><span>destinations</span></div>
+</section>
+<section class="wrap journey-regions"><div><p class="eyebrow">FIND YOUR NEXT CHAPTER</p><strong>Where are you dreaming of?</strong></div><nav aria-label="Explore by region">{% for region in regions %}<a href="{% url 'explore' %}?region={{ region|urlencode }}">{{ region }} <span aria-hidden="true">↗</span></a>{% endfor %}</nav></section>
+<section class="wrap discovery section">
+ <div class="section-heading"><div><p class="eyebrow"><span class="dot"></span> THE EDITOR'S PICK</p><h2>Places that <em>stay with you.</em></h2></div><a class="quiet-link" href="{% url 'explore' %}">All {{ destination_count }} destinations ↗</a></div>
+ <div class="destination-grid featured-grid">{% for d in destinations %}{% include "destination_card.html" %}{% endfor %}</div>
+</section>
+<section class="rail-section">
+  <div class="wrap rail-intro"><div><p class="eyebrow"><span class="dot"></span> THE ART OF THE JOURNEY</p><h2>Take the<br><em>scenic route.</em></h2></div><p>Sometimes the best part of going somewhere is the distance in between. Let the landscape guide your next chapter, from alpine peaks to ancient streets and oceanside escapes.</p></div>
+  <figure class="wrap rail-scene" data-rail-scene><img src="{% static 'trailhatch/images/rail-journey.webp' %}" alt="A historic passenger train crossing an alpine railway viaduct" loading="lazy"><div class="rail-perspective" aria-hidden="true"><div class="rail-tracks"></div><div class="moving-train"><img src="{% static 'trailhatch/images/train-model.webp' %}" alt="" loading="lazy"></div></div><figcaption><span>Every journey begins with a little curiosity.</span><button class="motion-toggle" type="button" data-motion-toggle aria-pressed="false">Pause motion</button></figcaption></figure>
+  <div class="wrap story-heading"><h3>Five places, five perspectives.</h3><div class="story-controls"><button type="button" data-story-prev aria-label="Previous destination story">←</button><button type="button" data-story-next aria-label="Next destination story">→</button></div></div>
+  <div class="story-track" data-story-track tabindex="0" aria-label="Horizontally scrollable destination stories">
+    {% for d in stories %}<a class="story-card" href="{% url 'destination' d.slug %}"><img src="{% static 'trailhatch/images/'|add:d.image|add:'.webp' %}" alt="{{ d.name }} travel landscape" loading="lazy"><div><p>{{ d.country }} · {{ d.region }}</p><h3>{{ d.name }}</h3><p>{{ d.description }}</p><span>Discover the route ↗</span></div></a>{% endfor %}
+  </div>
+</section>
+<section class="wrap section journey-process"><div class="section-heading"><div><p class="eyebrow"><span class="dot"></span> FROM INSPIRATION TO ITINERARY</p><h2>Good plans.<br><em>Better journeys.</em></h2></div><p>One thoughtful place for the ideas, details and people that make a journey memorable.</p></div><div class="about-values"><article><span class="value-icon">01</span><h3>Find your somewhere.</h3><p>Explore the catalogue by region, read curated experiences and choose the places that fit your style.</p></article><article><span class="value-icon">02</span><h3>Make a plan that fits.</h3><p>Set your dates, budget and travel pace. Get a route-aware itinerary with daily expenses and activity estimates.</p></article><article><span class="value-icon">03</span><h3>Bring it with you.</h3><p>Edit your days, invite companions and export a PDF or calendar as your adventure comes together.</p></article></div><a class="button" href="{% url 'create_trip' %}">Start planning ↗</a></section>
+{% endblock %}

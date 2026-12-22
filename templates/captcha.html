@@ -1,0 +1,15 @@
+<div class="honeypot" aria-hidden="true"><label for="website">Leave this field empty</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+{% if captcha_mode == 'local' %}
+<div class="captcha-panel local-captcha">
+  <div class="captcha-copy"><span class="security-icon" aria-hidden="true">✓</span><div><strong>Security check</strong><small>Local development challenge</small></div></div>
+  <input type="hidden" name="local_captcha_token" value="{{ captcha_token }}">
+  <label for="local-captcha-answer">What is {{ captcha_question }}?</label>
+  <input id="local-captcha-answer" name="local_captcha_answer" inputmode="numeric" autocomplete="off" placeholder="Enter the answer" required>
+</div>
+{% elif captcha_site_key %}
+<div class="captcha-panel google-captcha" data-captcha-mode="{{ captcha_mode }}" data-captcha-action="{{ captcha_action }}" data-site-key="{{ captcha_site_key }}">
+  <div class="captcha-copy"><span class="security-icon" aria-hidden="true">✓</span><div><strong>Security check</strong><small>{% if captcha_mode == 'v2' %}Complete the reCAPTCHA below.{% else %}Google reCAPTCHA protects this form.{% endif %}</small></div></div>
+  {% if captcha_mode == 'v2' %}<div class="captcha-widget"></div>{% else %}<input type="hidden" name="g-recaptcha-response"><small>Google <a href="https://policies.google.com/privacy" rel="external noopener noreferrer">Privacy Policy</a> and <a href="https://policies.google.com/terms" rel="external noopener noreferrer">Terms of Service</a> apply.</small>{% endif %}
+  <p class="captcha-status" role="status" aria-live="polite"></p>
+</div>
+{% else %}<div class="captcha-panel"><strong>Security verification is temporarily unavailable.</strong><p>Please try again later.</p></div>{% endif %}
