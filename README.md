@@ -205,6 +205,7 @@ The default development setup uses SQLite and local email/CAPTCHA adapters. For 
 | Check | Measured result |
 | --- | --- |
 | Django automated tests | 27 passed |
+| MySQL 8.4 integration | Migrations and all 27 Django tests passed in GitHub Actions |
 | Chromium desktop/mobile journey | Passed |
 | Concurrent local journeys | 5/5 and 10/10, including competing writes; 17.19 seconds total |
 | Python coverage | 985/1,077 lines (91.5%), 231/302 branches (76.5%), 88% combined |

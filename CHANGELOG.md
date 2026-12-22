@@ -19,6 +19,7 @@ Private development prerelease of the working Trailhatch application.
 
 - 27 automated Django tests; desktop/mobile browser journeys; five and ten concurrent traveler journeys including verification and competing writes.
 - All 46 destination pages and media; TypeScript/Vite build; mocked Resend and Google CAPTCHA server adapter tests.
+- GitHub Actions SQLite and MySQL 8.4 migration and application checks passed.
 - 88% combined measured Python coverage (76.5% branch coverage). The synthetic model evaluated at 78.75% accuracy on 400 holdout examples.
 
 ### Development status

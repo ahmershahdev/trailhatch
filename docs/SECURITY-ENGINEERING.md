@@ -50,6 +50,6 @@ A deployment check reports unavailable Resend/reCAPTCHA configuration. Real prov
 - Brotli was pinned to the patched 1.2.1 release after advisory review. [Brotli advisory](https://github.com/advisories/GHSA-9v8h-qqgm-4m35)
 - ReportLab's transitive Pillow dependency had an ImageMath advisory without a published patched release at review time. The application handles text-based PDF exports and uses no ImageMath division/modulo operations or untrusted image-upload path. [Pillow advisory](https://github.com/advisories/GHSA-rr9w-vmjp-9cg9)
 
-The repository workflow includes digest-verified Git history secret scanning. The academic security gate also calls for fuller security testing, dependency review, production MySQL validation, recovery exercises and 100% measurable branch coverage before the planned public assessment release.
+The repository workflow includes digest-verified Git history secret scanning. The exact historical fingerprints in `.gitleaksignore` cover only verified synthetic passwords used in isolated Django tests. The academic security gate also calls for fuller security testing, dependency review, production MySQL validation, recovery exercises and 100% measurable branch coverage before the planned public assessment release.
 
 References: [OWASP ASVS](https://asvs.owasp.org/), [Django deployment checklist](https://docs.djangoproject.com/en/stable/howto/deployment/checklist/), [Google reCAPTCHA verification](https://developers.google.com/recaptcha/docs/verify), [Resend email API](https://resend.com/features/email-api).

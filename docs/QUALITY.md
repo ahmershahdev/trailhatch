@@ -34,8 +34,10 @@ The measured coverage report also included model training/evaluation, SEO export
 
 ## CI coverage
 
-The application workflow runs a SQLite test and coverage job, TypeScript/Vite build, migration drift check, static collection and deterministic model evaluation. A separate MySQL service job runs Django migrations and tests. The repository workflow scans Git history using a pinned, digest-verified Gitleaks archive.
+The application workflow runs a SQLite test and coverage job, TypeScript/Vite build, migration drift check, static collection and deterministic model evaluation. The MySQL 8.4 service job also completed migrations and all 27 Django tests successfully. [Application CI results](https://github.com/ahmershahdev/trailhatch/actions/runs/51139854914).
+
+The repository workflow scans Git history using a pinned, digest-verified Gitleaks archive. Three exact historical fingerprints document five verified synthetic-password matches in isolated authentication tests. Scanning remains active for other matches.
 
 ## Academic release gates
 
-The planned 2028 academic/public release includes further requirements-to-test traceability, 100% measurable first-party branch coverage, full MySQL and live-provider validation, broader browser/accessibility checks, recovery and backup exercises, campus assessment and owner publication approval. These targets are tracked by the [semester roadmap](https://github.com/ahmershahdev/trailhatch/blob/main/docs/ROADMAP.md).
+The planned 2028 academic/public release includes further requirements-to-test traceability, 100% measurable first-party branch coverage, MySQL load and production validation, live-provider validation, broader browser/accessibility checks, recovery and backup exercises, campus assessment and owner publication approval. These targets are tracked by the [semester roadmap](https://github.com/ahmershahdev/trailhatch/blob/main/docs/ROADMAP.md).

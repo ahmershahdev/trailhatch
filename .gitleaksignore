@@ -1,0 +1,5 @@
+# Verified synthetic passwords in isolated Django authentication tests.
+# Exact historical fingerprints retain scanning for new files, lines and commits.
+9b53cd51169f3c27294518d6ec8ee7c7138b2b7c:journeys/tests.py:generic-api-key:139
+9b53cd51169f3c27294518d6ec8ee7c7138b2b7c:journeys/tests.py:generic-api-key:152
+9b53cd51169f3c27294518d6ec8ee7c7138b2b7c:journeys/tests.py:generic-api-key:158
